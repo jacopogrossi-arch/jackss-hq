@@ -78,3 +78,6 @@ social/short-sconosciuti/v1/comp_test/
 
 # Polyghost: skill di terzi (licenza non inclusa nello zip), solo locale, non ripubblicare nel repo pubblico
 .claude/skills/polyghost/
+
+# Icone di terzi scaricate da fetch-icons.sh (dock finto)
+social/short-ai-design/ui/icons/
