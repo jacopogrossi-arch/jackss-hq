@@ -11,7 +11,7 @@
 - `ispirazione/` — teardown di video di riferimento · `miniatura/`, `motion/`, `video-3d-moda/`, `fashion-3d-prove/`
 
 **Convenzioni**
-- Montaggio con la skill `.claude/skills/youtube-edit/`; video 3D con `.claude/skills/fashion-3d/` (SOP degli Shorts in `references/short-3d-sop.md`).
+- Montaggio con la skill `.claude/skills/youtube-edit/`; Shorts e reel 3D con `.claude/skills/polyghost/` (`/polyghost`, dal 01/12/2026; sostituisce `director`); `fashion-3d` resta archivio dei metodi e per oggetti/GLB singoli (SOP vecchie in `references/short-3d-sop.md`).
 - Le regole di gusto video stanno nelle skill (`references/taste.md`, `sound.md`), non qui.
 - Instagram: max 5 hashtag per post.
 

@@ -11,7 +11,7 @@ Jacopo, italiano (Roma). Studio Economia all'università e moda in accademia. No
 
 ## Mappa delle cartelle
 - `inverso/` — il brand: piano, strategia, identità, ricerca sul pantalone Drop 1
-- `social/` — canale YouTube, Shorts 3D, reel e montaggio (skill `youtube-edit`, `fashion-3d`)
+- `social/` — canale YouTube, Shorts 3D, reel e montaggio (skill `youtube-edit`, `polyghost` per i video 3D, `fashion-3d` archivio)
 - `accademia/` — progetti e consegne dell'accademia di moda
 - `personale/` — privato (vita, studio, famiglia, viaggi)
 - `archivio/` — progetti chiusi o dormienti (consultabili, non in sviluppo)
