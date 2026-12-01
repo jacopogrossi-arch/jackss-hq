@@ -84,3 +84,9 @@ social/short-ai-design/ui/icons/
 
 # Giacca: progetto accademia, solo locale
 social/short-ai-design/asset/giacca-*
+social/short-ai-design/asset/*.zip
+social/short-ai-design/asset/tablet-4viste*
+social/short-ai-design/asset/tablet-fronte.png
+social/short-ai-design/asset/tablet-retro.png
+social/short-ai-design/asset/tablet-sinistra.png
+social/short-ai-design/asset/tablet-destra.png
