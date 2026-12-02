@@ -1,6 +1,6 @@
 # Design B «Studio tecnico» con lo stile Inverso (bloccato 02/12/2026)
 
-**Idea:** il Short è già "il rovescio del capo" (significato n.1 del nome Inverso): il disegno tecnico è il *rovescio* (come è fatto), il render è il *dritto* (come appare). Il design lo dice senza spiegarlo.
+**Idea:** il Short mostra una trasformazione che si capisce da sola: a sinistra il disegno, a destra il render. Le etichette erano «rovescio/dritto», un gioco sul nome Inverso: tolte il 02/12/2026 perché chi non conosce Jacopo non le capisce (regola 9 del `taste.md`).
 
 ## Palette (solo queste, nient'altro)
 Sfondi, HDRI, luci, vetri e testi usano **solo** questi colori (l'HDRI è tinto sabbia, nessun bianco puro: la carta è gesso). Fanno eccezione gli elementi che non si possono ricolorare: le icone vere del dock e le tinte della pelle del figurino.
@@ -14,11 +14,11 @@ Sfondi, HDRI, luci, vetri e testi usano **solo** questi colori (l'HDRI è tinto 
 | sabbia | `#B9AE98` | griglia da cartamodello, linee sottili, pillole |
 
 ## Tipografia
-**SF Pro** come font principale (testi grandi Semibold con spaziatura stretta, card, pillole, etichette «dritto/rovescio»). IBM Plex Mono solo nel terminale. Sul Mac di Jacopo si usa il carattere di sistema (`-apple-system`); nei render di anteprima su Linux Inter fa da sostituto.
+**SF Pro** come font principale (testi grandi Semibold con spaziatura stretta, card, pillole, etichette «disegno/render»). IBM Plex Mono solo nel terminale. Sul Mac di Jacopo si usa il carattere di sistema (`-apple-system`); nei render di anteprima su Linux Inter fa da sostituto.
 
 ## Componenti che richiamano il brand
 1. **Niente barre o sottolineature sulle parole** (tolte il 02/12/2026): il testo sta da solo, la gerarchia la fanno dimensione e peso.
-2. **Dritto / rovescio:** etichette piccole in SF Pro Medium ai due lati dello split CAD | render; la giacca 3D mostra anche il retro mentre ruota.
+2. **Disegno / render:** etichette in SF Pro Medium ai due lati dello split CAD | render; la giacca 3D mostra anche il retro mentre ruota.
 3. **Griglia da cartamodello:** linee sabbia sottilissime sul fondo gesso, che scorrono lente.
 4. **Un capo per volta:** una sola cosa in scena alla volta (una parola, una pillola, un oggetto), mai pannelli affollati.
 5. **Tessuti come campioni:** le tre pillole dei tessuti hanno un cerchio colore preso dalla cartella cromatica.

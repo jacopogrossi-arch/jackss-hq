@@ -30,8 +30,8 @@
   "non per questo",
   "Claude",
   "render fotorealistico",
-  "rovescio",
-  "dritto",
+  "disegno",
+  "render",
   "Grigio Asfalto",
   "Sabbia",
   "Verde Pino",
@@ -198,12 +198,12 @@
    "picture": "Figurino a metà: a sinistra a linea, a destra il render, cursore a scorrimento al centro, due parole.",
    "elements": [
     {
-     "what": "«rovescio»",
+     "what": "«disegno»",
      "where": "sopra la metà sinistra",
      "size": "96 px, inchiostro spento"
     },
     {
-     "what": "«dritto»",
+     "what": "«render»",
      "where": "sopra la metà destra",
      "size": "96 px, Verde Pino"
     }
@@ -217,7 +217,7 @@
     "camera": "fermo",
     "out": "transition:polyghost-showcase-pullback-swoop-title"
    },
-   "onscreen_text": "rovescio · dritto",
+   "onscreen_text": "disegno · render",
    "sound": [
     "swoosh che segue il cursore"
    ],
