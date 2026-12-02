@@ -27,6 +27,11 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--inchiostro
 #reply{position:absolute;left:50%;top:50%;transform:translate(-600px,86px);color:#B9AE98;font:30px/46px 'IBM Plex Mono',ui-monospace,monospace;opacity:0}
 #reply div:last-child{color:#EFE9DD}
 #dot{position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px;border-radius:50%;background:radial-gradient(circle,#ffd7b8 0%,#e8825b 35%,transparent 70%);opacity:0;z-index:12}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:40;background:radial-gradient(125% 95% at 50% 50%,transparent 52%,rgba(15,13,11,.5) 100%)}
+.gr{position:absolute;inset:-120px;pointer-events:none;z-index:41;opacity:.075;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.gr.d{mix-blend-mode:screen;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+#cap{position:absolute;left:0;right:0;top:120px;text-align:center;z-index:35;font:700 128px/1.05 "SF Pro Display","SF Pro Text",-apple-system,"Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em;color:#EFE9DD;text-shadow:0 4px 8px rgba(0,0,0,.35),0 26px 60px rgba(0,0,0,.45);opacity:0;will-change:transform,opacity,filter}
+#cap .hl{background:#2C4A32;border-radius:26px;padding:0 30px;display:inline-block;text-shadow:none;box-shadow:0 18px 50px rgba(0,0,0,.4)}
 </style></head><body>
 <div id="stage">
  <div id="bg"></div>
@@ -38,6 +43,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--inchiostro
  <div id="term"><div id="code"></div><div id="dot"></div><div id="chip">▣ flat.png</div><div id="reply"><div>✓ letto il flat</div><div>→ genero il render fotorealistico…</div></div><div id="box"><span class="star">✳</span><span id="typed"></span><span id="caret"></span></div></div>
  <div id="flash"></div>
 </div>
+<div id="cap"></div><div class="vig" id="vig"></div><div class="gr" id="grL"></div><div class="gr d" id="grD"></div>
 <script>
 /* Dock finto per lo Short. Deterministico: window.render(t) con t in secondi (0-8.2). Nessuna animazione CSS. */
 const TOTAL=9.0, TXT="trasforma questo flat in un render fotorealistico";   // prompt improvvisato: deve descrivere ciò che Claude fa davvero (il render), non il 3D
@@ -59,6 +65,15 @@ const P=Array.from({length:14},(_,i)=>{const p=document.createElement('div');p.c
 const typed=document.getElementById('typed'), caret=document.getElementById('caret'), box=document.getElementById('box');
 function pcInit(){const r=el.pro.getBoundingClientRect();PC=[r.left+r.width/2,r.top+r.height/2];}
 function center(id){const r=el[id].getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];}
+ // didascalie a scatti, blur-rise come i reel di riferimento
+const cap=document.getElementById('cap');
+function caption(t){
+ const L=[[0.2,2.7,'Uno schizzo.'],[3.55,5.0,'<span class="hl">+ Claude</span>'],[5.5,7.0,'il mio flat'],[7.05,8.7,'<span class="hl">cosa voglio</span>']];
+ let on=null;for(const c of L)if(t>=c[0]&&t<c[1])on=c;
+ if(!on){cap.style.opacity=0;return;}
+ const u=seg(t,on[0],on[0]+0.4),o=seg(t,on[1]-0.25,on[1]);
+ if(cap.dataset.k!==on[2]){cap.innerHTML=on[2];cap.dataset.k=on[2];}
+ cap.style.opacity=Math.min(1,u*2.5)*(1-o);cap.style.transform=`translateY(${(1-outc(u))*34}px) scale(${1+0.04*o})`;cap.style.filter=`blur(${(1-outc(u))*16+o*10}px)`;}
 function render(t){ stage.style.transform='';stage.style.transformOrigin='0 0'; if(!PC){dock.style.transform='translateX(-50%)';pcInit();}
  // 1) dock che sale (0-0.7)
  const up=outc(seg(t,0,.7)); dock.style.transform=`translateX(-50%) translateY(${(1-up)*320}px)`; dock.style.opacity=clamp(up*1.6);
@@ -119,6 +134,10 @@ function render(t){ stage.style.transform='';stage.style.transformOrigin='0 0'; 
  typed.textContent=TXT.slice(0,n); caret.style.opacity=(Math.floor(t*2.2)%2)?0:1;
  const sh=ease(seg(t,8.5,9.0)); box.style.opacity=t<5.5?0:(1-sh); box.style.width=(1200*(0.7+0.3*bx)*(1-sh*.85))+'px'; box.style.borderColor=t>7.35&&t<7.6?'#EFE9DD':'rgba(185,174,152,.7)';
  document.getElementById('dot').style.opacity=sh;
+ caption(t);
+ document.getElementById('grL').style.display=t<5.3?'block':'none';document.getElementById('grD').style.display=t<5.3?'none':'block';
+ {const o=`translate(${(t*977)%120}px,${(t*613)%120}px)`;document.getElementById('grL').style.transform=o;document.getElementById('grD').style.transform=o;}
+ document.getElementById('vig').style.opacity=1-clamp(parseFloat(document.getElementById('flash').style.opacity||0));
  document.getElementById('chip').style.opacity=t>6.0&&t<8.6?1:0; document.getElementById('reply').style.opacity=t>7.6&&t<8.6?1:0;
 }
 window.render=render; window.TOTAL=TOTAL;

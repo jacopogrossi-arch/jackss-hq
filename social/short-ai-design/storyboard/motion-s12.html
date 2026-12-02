@@ -7,8 +7,12 @@ canvas{position:absolute;inset:0;width:1920px;height:1080px}
 .t{position:absolute;font-family:var(--sf);font-weight:700;letter-spacing:-0.03em;color:var(--inchiostro);line-height:1.05;text-shadow:0 4px 6px rgba(30,27,24,.16),0 26px 56px rgba(30,27,24,.30);will-change:transform,opacity,filter}
 .acc{color:var(--acc);text-shadow:0 4px 6px color-mix(in srgb,var(--acc) 28%,transparent),0 26px 56px color-mix(in srgb,var(--acc) 40%,transparent)}
 .w{display:inline-block}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(125% 95% at 50% 50%,transparent 52%,rgba(30,27,24,.42) 100%)}
+.gr{position:absolute;inset:-120px;pointer-events:none;opacity:.075;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.gr.d{mix-blend-mode:screen;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
 </style></head><body>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<div class="vig"></div><div class="gr" id="gr"></div>
 <div id="ov">
  <div id="t1" class="t acc" style="left:130px;top:150px;font-size:168px;transform-origin:left center">Immagina…</div>
  <div id="tl" class="t" style="left:90px;top:330px;font-size:112px;transform-origin:left center"><span class="w" id="w1">il tuo</span><br><span class="w" id="w2">disegno</span></div>
@@ -23,15 +27,15 @@ import {makeTablet} from '../ui/tablet.mjs';
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,x)=>a+(b-a)*x;
 const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, eo=x=>1-Math.pow(1-x,4), ebo=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
 const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src;});
-const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(1920,1080); r.toneMapping=THREE.ACESFilmicToneMapping; r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; document.body.insertBefore(r.domElement,document.getElementById('ov'));
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(1920,1080); r.toneMapping=THREE.ACESFilmicToneMapping; r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; document.body.prepend(r.domElement);
 const sc=new THREE.Scene();
 const hdr=await new Promise(res=>new RGBELoader().load('../asset/studio_small_09_1k.hdr',res)); hdr.mapping=THREE.EquirectangularReflectionMapping;
 const src=hdr.image.data,dst=new Uint16Array(src.length),DU=THREE.DataUtils,tint=[0.95,0.90,0.81];
 for(let i=0;i<src.length;i+=4){const L=0.2126*DU.fromHalfFloat(src[i])+0.7152*DU.fromHalfFloat(src[i+1])+0.0722*DU.fromHalfFloat(src[i+2]);dst[i]=DU.toHalfFloat(L*tint[0]);dst[i+1]=DU.toHalfFloat(L*tint[1]);dst[i+2]=DU.toHalfFloat(L*tint[2]);dst[i+3]=src[i+3];}
 const bg=hdr.clone(); bg.image={data:dst,width:hdr.image.width,height:hdr.image.height}; bg.needsUpdate=true;
-sc.background=bg; sc.backgroundBlurriness=0.12; sc.backgroundIntensity=0.95; sc.environment=hdr; sc.environmentIntensity=0.9;
+sc.background=bg; sc.backgroundBlurriness=0.12; sc.backgroundIntensity=0.95; sc.environment=hdr; sc.environmentIntensity=0.7;
 const fl=new THREE.Mesh(new THREE.CircleGeometry(9,96),new THREE.MeshStandardMaterial({color:'#E7DFCF',roughness:0.88})); fl.rotation.x=-Math.PI/2; fl.receiveShadow=true; sc.add(fl);
-const sun=new THREE.DirectionalLight('#fff1dc',2.0); sun.position.set(-0.7,1.5,0.9); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=6; const sh=sun.shadow.camera; sh.left=-1.2;sh.right=1.2;sh.top=1;sh.bottom=-1;sh.near=0.1;sh.far=6; sh.bias=-0.0004; sc.add(sun);
+const sun=new THREE.DirectionalLight('#fff1dc',2.7); sun.position.set(-0.7,1.5,0.9); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=6; const sh=sun.shadow.camera; sh.left=-1.2;sh.right=1.2;sh.top=1;sh.bottom=-1;sh.near=0.1;sh.far=6; sh.bias=-0.0004; sc.add(sun);
 const cam=new THREE.PerspectiveCamera(30,16/9,0.01,30);
 // schermo del tablet: il figurino a linea
 const im=await load('../asset/figurino-linea.png'),cv=document.createElement('canvas');cv.width=920;cv.height=1280;const x=cv.getContext('2d');x.fillStyle='#F6F1E6';x.fillRect(0,0,920,1280);const hh=1230,ww=im.width*hh/im.height;x.drawImage(im,(920-ww)/2,25,ww,hh);
@@ -63,6 +67,7 @@ const $=id=>document.getElementById(id);
 function word(el,t0,t,{rise=26,dur=0.4,over=false}={}){const u=clamp((t-t0)/dur);const e=over?ebo(u):eo(u);el.style.opacity=u>0?Math.min(1,u*2.5):0;el.style.transform=`translateY(${(1-e)*rise}px) scale(${over?lerp(1.35,1,e):1})`;el.style.filter=`blur(${(1-eo(u))*14}px)`;}
 const A={p:new THREE.Vector3(0.16,0.15,0.64),l:new THREE.Vector3(-0.11,0.105,0),u:new THREE.Vector3(0,1,0)}, Bv={p:new THREE.Vector3(0,0.62,0.0001),l:new THREE.Vector3(0,0,0),u:new THREE.Vector3(0,0,-1)};
 function setT(t){
+ $('gr').style.transform=`translate(${(t*977)%120}px,${(t*613)%120}px)`;
  // camera: bassa e ferma con push-in lento, poi sale sopra il tablet (2,3 → 4,5 s)
  const c=eio(clamp((t-2.3)/2.2));
  const dl=eo(clamp(t/2.6));
@@ -75,12 +80,12 @@ function setT(t){
  cam.lookAt(look);
  // il tablet si stende sul tavolo mentre la camera sale
  const u=eio(clamp((t-2.25)/1.4));
- const en=clamp((t-0.05)/0.75),off=(1-ebo(en))*0.30;
+ const en=clamp((t-0.05)/0.75),off=Math.max(0,(1-ebo(en))*0.30);
  tab.rotation.set(lerp(-0.32,-Math.PI/2,u)+(1-eo(en))*-0.35,0,0); tab.position.set(0,lerp(0.128,0.0031,u)+off,lerp(-0.02,0,u)); st.visible=u<0.15; st.position.y=0.072+off;
  const hop=(a,b)=>{const q=clamp((t-a)/b);return q<=0?-1:q;};
  {const q=clamp((t-0.25)/0.55);ruler.position.x=ruler.userData.x+(1-eo(q))*0.45;ruler.visible=q>0;
-  const q2=clamp((t-0.50)/0.6);pen.position.y=pen.userData.y+(1-ebo(q2))*0.20;pen.rotation.y=0.5+(1-eo(q2))*1.2;pen.visible=q2>0;
-  sws.forEach((sw,i)=>{const q3=clamp((t-0.70-i*0.24)/0.5);sw.position.y=sw.userData.y+(1-ebo(q3))*0.22;sw.visible=q3>0;});}
+  const q2=clamp((t-0.50)/0.6);pen.position.y=pen.userData.y+Math.max(0,(1-ebo(q2))*0.20);pen.rotation.y=0.5+(1-eo(q2))*1.2;pen.visible=q2>0;
+  sws.forEach((sw,i)=>{const q3=clamp((t-0.70-i*0.24)/0.5);sw.position.y=sw.userData.y+Math.max(0,(1-ebo(q3))*0.22);sw.visible=q3>0;});}
  const pr=1-eio(clamp((t-2.5)/0.5)); props.scale.setScalar(Math.max(pr,0.0001)); props.visible=pr>0.01;
  // COSÌ: il disegno diventa render
  const wp=clamp((t-4.80)/0.5);drawScreen(wp<=0?0:eio(wp),clamp((t-0.35)/1.9));

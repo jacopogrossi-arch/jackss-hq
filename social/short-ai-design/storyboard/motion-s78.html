@@ -14,12 +14,21 @@ canvas{position:absolute;inset:0;width:1920px;height:1080px}
 .acc{color:var(--acc)}
 .card{position:absolute;border-radius:28px;overflow:hidden;background:rgba(239,233,221,.65);backdrop-filter:blur(18px);border:1.5px solid rgba(239,233,221,.9);box-shadow:0 28px 60px rgba(30,27,24,.22);width:420px;height:320px;will-change:transform,opacity,filter}
 .card img{position:absolute}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(125% 95% at 50% 50%,transparent 52%,rgba(15,13,11,.5) 100%)}
+.gr{position:absolute;inset:-120px;pointer-events:none;opacity:.075;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.gr.d{mix-blend-mode:screen;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+/* scena 7 scura: inchiostro e bosco, testo gesso */
+.mesh{background:radial-gradient(1000px 800px at 85% 90%,rgba(47,58,46,.75),transparent 62%),radial-gradient(900px 700px at 10% 10%,rgba(47,58,46,.45),transparent 60%),#1E1B18}
+#s7 .ln{color:#EFE9DD;text-shadow:0 4px 8px rgba(0,0,0,.4),0 24px 56px rgba(0,0,0,.5)}
+#s8t .ln{color:#1E1B18}
+.ln .hl{background:#2C4A32;border-radius:22px;padding:0 24px;display:inline-block;text-shadow:none;box-shadow:0 16px 44px rgba(0,0,0,.45)}
+.grain{mix-blend-mode:screen;opacity:.06;filter:invert(1)}
 </style></head><body>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <div id="s7" style="position:absolute;inset:0">
  <div class="mesh"></div><div class="grain"></div>
  <div style="position:absolute;left:150px;top:350px">
-  <div class="ln" id="l1">Niente studio.</div><div class="ln" id="l2">Niente team.</div><div class="ln" id="l3">Solo un'<span class="acc">idea</span>.</div></div>
+  <div class="ln" id="l1">Niente studio.</div><div class="ln" id="l2">Niente team.</div><div class="ln" id="l3">Solo un'<span class="hl">idea</span>.</div></div>
  <div class="card" id="c1" style="left:900px;top:130px"><img src="../asset/figurino-linea.png" style="left:50%;top:-48px;height:550px;transform:translateX(-50%);mix-blend-mode:multiply"></div>
  <div class="card" id="c2" style="left:1130px;top:330px"><img src="../asset/figurino-colore-fronte.png" style="left:50%;top:-48px;height:550px;transform:translateX(-50%)"></div>
  <div class="card" id="c3" style="left:1360px;top:530px"><img src="stills/scena-3d.png" style="left:0;top:0;width:100%;height:100%;object-fit:cover"></div>
@@ -28,6 +37,7 @@ canvas{position:absolute;inset:0;width:1920px;height:1080px}
  <div class="ln" id="m1" style="font-size:54px;opacity:0;transform-origin:left center">Nel video che sta uscendo</div>
  <div class="ln" id="m2" style="font-size:118px;font-weight:700;letter-spacing:-0.03em;line-height:1.05;margin-top:6px;text-shadow:0 4px 6px rgba(30,27,24,.16),0 26px 56px rgba(30,27,24,.28);opacity:0">ti mostro<br><span class="acc" style="text-shadow:0 4px 6px rgba(44,74,50,.28),0 26px 56px rgba(44,74,50,.4)">come si fa.</span></div>
 </div>
+<div class="vig" id="vig"></div><div class="gr" id="grL"></div><div class="gr d" id="grD" style="display:none"></div>
 <div id="fl" style="position:absolute;inset:0;background:#EFE9DD;opacity:0"></div>
 <script type="module">
 import * as THREE from 'three';
@@ -40,15 +50,15 @@ const $=id=>document.getElementById(id);
 const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src;});
 const imgs=[...document.images];await Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;})));
 // ---------- S8: tavolo, giacca grigia frontale ----------
-const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(1920,1080);r.toneMapping=THREE.ACESFilmicToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;document.body.insertBefore(r.domElement,$('s7'));
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(1920,1080);r.toneMapping=THREE.ACESFilmicToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;document.body.prepend(r.domElement);
 const sc=new THREE.Scene();
 const hdr=await new Promise(res=>new RGBELoader().load('../asset/studio_small_09_1k.hdr',res));hdr.mapping=THREE.EquirectangularReflectionMapping;
 const src=hdr.image.data,dst=new Uint16Array(src.length),DU=THREE.DataUtils,tint=[0.95,0.90,0.81];
 for(let i=0;i<src.length;i+=4){const L=0.2126*DU.fromHalfFloat(src[i])+0.7152*DU.fromHalfFloat(src[i+1])+0.0722*DU.fromHalfFloat(src[i+2]);dst[i]=DU.toHalfFloat(L*tint[0]);dst[i+1]=DU.toHalfFloat(L*tint[1]);dst[i+2]=DU.toHalfFloat(L*tint[2]);dst[i+3]=src[i+3];}
 const bg=hdr.clone();bg.image={data:dst,width:hdr.image.width,height:hdr.image.height};bg.needsUpdate=true;
-sc.background=bg;sc.backgroundBlurriness=0.2;sc.backgroundIntensity=0.95;sc.environment=hdr;sc.environmentIntensity=0.9;
+sc.background=bg;sc.backgroundBlurriness=0.2;sc.backgroundIntensity=0.95;sc.environment=hdr;sc.environmentIntensity=0.75;
 const fl=new THREE.Mesh(new THREE.CircleGeometry(9,96),new THREE.MeshStandardMaterial({color:'#E7DFCF',roughness:0.88}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;sc.add(fl);
-const sun=new THREE.DirectionalLight('#fff1dc',2.0);sun.position.set(-0.7,1.5,0.9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;const sh=sun.shadow.camera;sh.left=-1.8;sh.right=1.8;sh.top=1.4;sh.bottom=-1.4;sh.near=0.1;sh.far=7;sh.bias=-0.0004;sc.add(sun);
+const sun=new THREE.DirectionalLight('#fff1dc',2.7);sun.position.set(-0.7,1.5,0.9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;const sh=sun.shadow.camera;sh.left=-1.8;sh.right=1.8;sh.top=1.4;sh.bottom=-1.4;sh.near=0.1;sh.far=7;sh.bias=-0.0004;sc.add(sun);
 const cam=new THREE.PerspectiveCamera(30,16/9,0.01,30);
 // tablet
 const im=await load('../asset/figurino-linea.png'),cv=document.createElement('canvas');cv.width=920;cv.height=1280;const x=cv.getContext('2d');x.fillStyle='#F6F1E6';x.fillRect(0,0,920,1280);{const hh=1230,ww=im.width*hh/im.height;x.drawImage(im,(920-ww)/2,25,ww,hh);}
@@ -77,6 +87,7 @@ function drawScr(w){if(w===lastW)return;lastW=w;x.fillStyle='#F6F1E6';x.fillRect
 const T7=3.84;
 function setT(t){
  let fo=0;
+ {const o=`translate(${(t*977)%120}px,${(t*613)%120}px)`;$('grL').style.transform=o;$('grD').style.transform=o;$('grL').style.display=t<3.5?'none':'block';$('grD').style.display=t<3.5?'block':'none';}
  // ---- S7
  if(t<T7+0.5){
   $('s7').style.display='block';
@@ -112,7 +123,7 @@ function setT(t){
   $('s8t').style.display='block';
   word($('m1'),T7+0.35,t,{rise:24});word($('m2'),T7+1.25,t,{rise:36,dur:0.55});
  } else $('s8t').style.display='none';
- $('fl').style.opacity=fo;
+ $('fl').style.opacity=fo;$('vig').style.opacity=1-clamp(fo);
 }
 window.setT=setT;window.DONE=true;
 </script></body></html>
