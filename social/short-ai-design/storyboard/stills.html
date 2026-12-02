@@ -4,95 +4,104 @@
 :root{--gesso:#EFE9DD;--inchiostro:#1E1B18;--bosco:#2F3A2E;--ruggine:#8A4B2D;--sabbia:#B9AE98;--sf:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif}
 *{margin:0;box-sizing:border-box}html,body{width:1920px;height:1080px;overflow:hidden;background:var(--gesso)}
 canvas,iframe{position:absolute;inset:0;width:1920px;height:1080px;border:0}
-.serif{font-family:var(--sf);font-weight:600;letter-spacing:-0.025em;color:var(--inchiostro)}
+/* testo con ombra morbida (non piatto) */
+.serif,.w,.tag{font-family:var(--sf);font-weight:600;letter-spacing:-0.025em;color:var(--inchiostro);text-shadow:0 2px 3px rgba(30,27,24,.20),0 16px 38px rgba(30,27,24,.26)}
 .acc{color:var(--ruggine)}
 .w{position:absolute;font-size:84px;line-height:1}
-.pill{display:inline-flex;align-items:center;gap:14px;padding:12px 26px;border:2px solid var(--sabbia);border-radius:40px;font:500 30px var(--sf);color:var(--inchiostro);background:rgba(239,233,221,.9)}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:12px 26px;border-radius:40px;font:500 30px var(--sf);color:var(--inchiostro);background:rgba(255,255,255,.55);backdrop-filter:blur(16px);border:1.5px solid rgba(255,255,255,.75);box-shadow:0 12px 30px rgba(30,27,24,.18)}
 .dot{width:26px;height:26px;border-radius:50%;border:2px solid rgba(30,27,24,.3)}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(185,174,152,.45) 2px,transparent 2px),linear-gradient(90deg,rgba(185,174,152,.45) 2px,transparent 2px);background-size:60px 60px}
-.mono{position:absolute;font:500 24px "IBM Plex Mono",ui-monospace,monospace;color:#6b6457;white-space:nowrap}
-.tag{position:absolute;font:500 26px var(--sf);color:var(--inchiostro);white-space:nowrap}
-.card{position:absolute;border:2px solid var(--sabbia);border-radius:14px;overflow:hidden;background:#fff}
-.card span{position:absolute;left:0;right:0;bottom:0;padding:10px 0;text-align:center;font:600 26px var(--sf);background:rgba(239,233,221,.92);color:var(--inchiostro)}
+.mono{position:absolute;font:500 24px "IBM Plex Mono",ui-monospace,monospace;color:#5b554b;white-space:nowrap;text-shadow:0 1px 8px rgba(239,233,221,.9)}
+/* sfondo grafico: mesh gradient nei colori Inverso + grana */
+.mesh{position:absolute;inset:0;background:
+ radial-gradient(900px 700px at 12% 18%,rgba(138,75,45,.34),transparent 62%),
+ radial-gradient(1000px 800px at 90% 88%,rgba(47,58,46,.40),transparent 60%),
+ radial-gradient(800px 600px at 78% 8%,rgba(185,174,152,.75),transparent 62%),
+ radial-gradient(700px 600px at 8% 92%,rgba(185,174,152,.55),transparent 62%),
+ #EFE9DD}
+.grain{position:absolute;inset:0;opacity:.10;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.card{position:absolute;border-radius:28px;overflow:hidden;background:rgba(255,255,255,.55);backdrop-filter:blur(18px);border:1.5px solid rgba(255,255,255,.8);box-shadow:0 28px 60px rgba(30,27,24,.22)}
+.card span{position:absolute;left:0;right:0;bottom:0;padding:12px 0;text-align:center;font:600 26px var(--sf);background:rgba(239,233,221,.78);backdrop-filter:blur(10px);color:var(--inchiostro)}
 </style></head><body>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <div id="ov"></div>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 import {makeTablet} from '../ui/tablet.mjs';
 const S=+new URLSearchParams(location.search).get('s'), ov=document.getElementById('ov');
 const html=h=>{ov.innerHTML=h};
 const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src;});
-async function three(build){
- const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(1920,1080); r.toneMapping=THREE.ACESFilmicToneMapping; r.shadowMap.enabled=true; document.body.insertBefore(r.domElement,ov);
- const sc=new THREE.Scene(); sc.background=new THREE.Color('#EFE9DD'); sc.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
- const c=document.createElement('canvas'); c.width=c.height=2048; const x=c.getContext('2d'); x.fillStyle='#EFE9DD'; x.fillRect(0,0,2048,2048); x.strokeStyle='rgba(185,174,152,.6)'; x.lineWidth=2;
- for(let i=0;i<=32;i++){const p=i*64; x.beginPath();x.moveTo(p,0);x.lineTo(p,2048);x.stroke();x.beginPath();x.moveTo(0,p);x.lineTo(2048,p);x.stroke();}
- const tx=new THREE.CanvasTexture(c); tx.colorSpace=THREE.SRGBColorSpace; tx.anisotropy=8;
- const fl=new THREE.Mesh(new THREE.PlaneGeometry(4,4),new THREE.MeshStandardMaterial({map:tx,roughness:1,metalness:0})); fl.rotation.x=-Math.PI/2; fl.receiveShadow=true; sc.add(fl);
- const sun=new THREE.DirectionalLight('#fff4e4',2.2); sun.position.set(-0.6,1.4,0.9); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); const sh=sun.shadow.camera; sh.left=-1.6;sh.right=1.6;sh.top=1.2;sh.bottom=-1.2;sh.near=0.1;sh.far=6; sh.bias=-0.0005; sc.add(sun);
- sc.fog=new THREE.Fog('#EFE9DD',1.4,3.2); const cam=new THREE.PerspectiveCamera(30,16/9,0.01,20);
+async function three(build,{blur=0.5,exposure=1.0}={}){
+ const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(1920,1080); r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=exposure; r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; document.body.insertBefore(r.domElement,ov);
+ const sc=new THREE.Scene();
+ // sfondo HDRI (Poly Haven, CC0): studio fotografico, sfocato
+ const hdr=await new Promise(res=>new RGBELoader().load('../asset/studio_small_09_1k.hdr',res)); hdr.mapping=THREE.EquirectangularReflectionMapping;
+ sc.background=hdr; sc.backgroundBlurriness=blur; sc.backgroundIntensity=0.95; sc.environment=hdr; sc.environmentIntensity=0.9;
+ const fl=new THREE.Mesh(new THREE.CircleGeometry(9,96),new THREE.MeshStandardMaterial({color:'#E7DFCF',roughness:0.88,metalness:0})); fl.rotation.x=-Math.PI/2; fl.receiveShadow=true; sc.add(fl);
+ const sun=new THREE.DirectionalLight('#fff1dc',2.0); sun.position.set(-0.7,1.5,0.9); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=6; const sh=sun.shadow.camera; sh.left=-1.8;sh.right=1.8;sh.top=1.4;sh.bottom=-1.4;sh.near=0.1;sh.far=7; sh.bias=-0.0004; sc.add(sun);
+ const cam=new THREE.PerspectiveCamera(30,16/9,0.01,30);
  await build({THREE,sc,cam});
  r.render(sc,cam); window.DONE=true;
 }
-const lineTex=async(src)=>{const im=await load(src),c=document.createElement('canvas');c.width=1280;c.height=920;const x=c.getContext('2d');x.fillStyle='#EFE9DD';x.fillRect(0,0,1280,920);const h=860,w=im.width*h/im.height;x.drawImage(im,(1280-w)/2,30,w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
-const blob=(sc,w,h,y,x0=0,z0=0)=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),g=x.createRadialGradient(128,128,10,128,128,128);g.addColorStop(0,'rgba(30,27,24,.35)');g.addColorStop(1,'rgba(30,27,24,0)');x.fillStyle=g;x.fillRect(0,0,256,256);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x0,y,z0);sc.add(m);};
-// GLB giacca: caricato una volta, poi cloni con texture ricolorata per luminanza (la stampa resta visibile)
+// schermo del tablet in verticale: il figurino intero, ben leggibile
+const lineTex=async(src)=>{const im=await load(src),c=document.createElement('canvas');c.width=920;c.height=1280;const x=c.getContext('2d');x.fillStyle='#fbfaf6';x.fillRect(0,0,920,1280);const h=1230,w=im.width*h/im.height;x.drawImage(im,(920-w)/2,25,w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
 let _g=null; const gl=()=>_g||(_g=new Promise(r=>new GLTFLoader().load('../asset/giacca-100k.glb',r)));
 async function recolor(img,hex,gain){const W=1024,c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d');x.drawImage(img,0,0,W,W);const d=x.getImageData(0,0,W,W),p=d.data;
  const T=new THREE.Color(hex).convertLinearToSRGB(),tr=T.r*255,tg=T.g*255,tb=T.b*255;let sum=0;for(let i=0;i<p.length;i+=4)sum+=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2];const mean=sum/(p.length/4);
  for(let i=0;i<p.length;i+=4){const L=(0.299*p[i]+0.587*p[i+1]+0.114*p[i+2])/mean;const f=Math.max(0.25,Math.min(2.2,1+(L-1)*1.15))*gain;p[i]=Math.min(255,tr*f);p[i+1]=Math.min(255,tg*f);p[i+2]=Math.min(255,tb*f);}
  x.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
-async function jacket(sc,{scale=0.9,hex=null,x=0,z=0,ry=0.45,y0=0.04,gain=0.8}={}){const g=await gl(),m=g.scene.clone(true);m.rotation.y=-Math.PI/2+ry;const metas=[];m.traverse(o=>{if(o.isMesh)metas.push(o)});
+async function jacket(sc,{scale=0.9,hex=null,x=0,z=0,ry=0,y0=0.04,gain=0.8}={}){const g=await gl(),m=g.scene.clone(true);m.rotation.y=-Math.PI/2+ry;const metas=[];m.traverse(o=>{if(o.isMesh)metas.push(o)});
  for(const o of metas){o.castShadow=true;o.material=o.material.clone();if(hex&&o.material.map){o.material.map=await recolor(o.material.map.image,hex,gain);o.material.color.set('#ffffff');}}
  m.scale.setScalar(scale);const b=new THREE.Box3().setFromObject(m);m.position.y=-b.min.y+y0;m.position.x=x-(b.min.x+b.max.x)/2;m.position.z=z-(b.min.z+b.max.z)/2;sc.add(m);return m;}
-const tab=async(sc,x,y,z,rx,rz)=>{const t=makeTablet(THREE,{color:'#8A4B2D',screenTexture:await lineTex('../asset/figurino-linea.png')});t.rotation.x=rx;t.rotation.z=rz||0;t.position.set(x,y,z);t.traverse(o=>{if(o.isMesh)o.castShadow=true});sc.add(t);return t;};
-// oggetti da tavolo: righello, matita, campioni di tessuto
+const tab=async(sc,x,y,z,rx,rz)=>{const t=makeTablet(THREE,{color:'#8A4B2D',w:0.178,h:0.248,screenTexture:await lineTex('../asset/figurino-linea.png')});t.rotation.x=rx;t.rotation.z=rz||0;t.position.set(x,y,z);t.traverse(o=>{if(o.isMesh)o.castShadow=true});sc.add(t);return t;};
 function props(sc,s=1,o={}){const g=new THREE.Group();
  const rc=document.createElement('canvas');rc.width=1500;rc.height=160;const x=rc.getContext('2d');x.fillStyle='#E6D7C7';x.fillRect(0,0,1500,160);x.fillStyle='#1E1B18';for(let i=0;i<=30;i++){const h=i%5===0?70:36;x.fillRect(i*50,0,3,h);}x.font='600 30px Arial';for(let i=0;i<=30;i+=5)x.fillText(String(i),i*50+8,110);
- const rt=new THREE.CanvasTexture(rc);rt.colorSpace=THREE.SRGBColorSpace;const ruler=new THREE.Mesh(new THREE.BoxGeometry(0.30,0.0022,0.032),new THREE.MeshStandardMaterial({map:rt,roughness:0.6}));ruler.position.set(-0.04,0.0012,0.15);ruler.rotation.y=-0.05;ruler.castShadow=true;if(!o.noRuler)g.add(ruler);
+ const rt=new THREE.CanvasTexture(rc);rt.colorSpace=THREE.SRGBColorSpace;const ruler=new THREE.Mesh(new THREE.BoxGeometry(0.30,0.0022,0.032),new THREE.MeshStandardMaterial({map:rt,roughness:0.6}));ruler.position.set(o.rx??-0.04,0.0012,o.rz??0.16);ruler.rotation.y=o.rr??-0.05;ruler.castShadow=true;if(!o.noRuler)g.add(ruler);
  const pen=new THREE.Group();const body=new THREE.Mesh(new THREE.CylinderGeometry(0.004,0.004,0.16,6),new THREE.MeshStandardMaterial({color:'#8A4B2D',roughness:0.5}));body.rotation.z=Math.PI/2;pen.add(body);
  const wood=new THREE.Mesh(new THREE.ConeGeometry(0.004,0.022,6),new THREE.MeshStandardMaterial({color:'#E6D7C7',roughness:0.8}));wood.rotation.z=Math.PI/2;wood.position.x=-0.091;pen.add(wood);
- const tip=new THREE.Mesh(new THREE.ConeGeometry(0.0016,0.007,6),new THREE.MeshStandardMaterial({color:'#1E1B18'}));tip.rotation.z=Math.PI/2;tip.position.x=-0.1015;pen.add(tip);pen.position.set(0.17,0.0045,0.09);pen.rotation.y=0.35;pen.traverse(q=>{if(q.isMesh)q.castShadow=true});if(!o.noPen)g.add(pen);
- [['#848789',0],['#E6D7C7',0.2],['#2C4A32',0.4]].forEach(([c,a],i)=>{const sw=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.0016,0.07),new THREE.MeshStandardMaterial({color:c,roughness:0.95}));sw.position.set(-0.21+i*0.012,0.0008+i*0.0017,-0.01-i*0.004);sw.rotation.y=a-0.25;sw.castShadow=true;g.add(sw);});
+ const tip=new THREE.Mesh(new THREE.ConeGeometry(0.0016,0.007,6),new THREE.MeshStandardMaterial({color:'#1E1B18'}));tip.rotation.z=Math.PI/2;tip.position.x=-0.1015;pen.add(tip);pen.position.set(o.px??0.17,0.0045,o.pz??0.09);pen.rotation.y=o.pr??0.35;pen.traverse(q=>{if(q.isMesh)q.castShadow=true});if(!o.noPen)g.add(pen);
+ [['#848789',0],['#E6D7C7',0.2],['#2C4A32',0.4]].forEach(([c,a],i)=>{const sw=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.0016,0.07),new THREE.MeshStandardMaterial({color:c,roughness:0.95}));sw.position.set((o.sx??-0.21)+i*0.012,0.0008+i*0.0017,(o.sz??-0.01)-i*0.004);sw.rotation.y=a-0.25;sw.castShadow=true;if(!o.noSw)g.add(sw);});
  g.scale.setScalar(s);sc.add(g);return g;}
-if(S===1){ await three(async({sc,cam})=>{await tab(sc,0.055,0.0031,0.0,-Math.PI/2,0.08);blob(sc,0.5,0.4,0.0006,0.055,0);props(sc);cam.position.set(0.03,0.42,0.46);cam.lookAt(0.0,0,0.03);});
- html(`<div class="serif" style="position:absolute;left:150px;top:120px;font-size:128px">Immagina…</div><div class="mono" style="left:152px;top:290px">// figurino · fronte</div><div class="mono" style="right:130px;bottom:60px">tavolo da disegno · griglia 1 cm</div>`);}
-if(S===2){ await three(async({sc,cam})=>{await tab(sc,0,0.09,-0.02,-Math.PI/2+0.35,0);blob(sc,0.5,0.4,0.0006,0,-0.02);props(sc,1.0,{noPen:true,noRuler:true});cam.position.set(0,0.2,0.66);cam.lookAt(0,0.065,0);});
- html(`<div class="serif"><span class="w" style="left:110px;top:150px">il</span><span class="w" style="left:210px;top:260px">tuo</span><span class="w" style="left:120px;top:400px">disegno</span><span class="w" style="right:140px;top:170px">può</span><span class="w" style="right:90px;top:290px">diventare</span><span class="w acc" style="right:130px;top:690px;font-size:150px">COSÌ</span></div>`);}
+// 1: camera bassa sul tavolo, figurino già riconoscibile
+if(S===1){ await three(async({THREE,sc,cam})=>{await tab(sc,0.0,0.128,-0.02,-0.32,0.0);
+ const st=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.16,0.008),new THREE.MeshStandardMaterial({color:'#2b2724',roughness:0.6}));st.position.set(0,0.072,-0.075);st.rotation.x=0.42;st.castShadow=true;sc.add(st);
+ props(sc,1,{rx:0.06,rz:0.17,rr:-0.08,px:0.20,pz:0.10,pr:0.5,sx:-0.24,sz:0.06});cam.position.set(0.26,0.15,0.64);cam.lookAt(0.0,0.105,0.0);},{blur:0.12});
+ html(`<div class="serif" style="position:absolute;left:130px;top:120px;font-size:100px">Immagina…</div><div class="mono" style="left:136px;top:250px">// figurino · fronte</div>`);}
+// 2: la camera sale: tablet visto dall'alto, figurino grande
+if(S===2){ await three(async({sc,cam})=>{await tab(sc,0,0.0031,0,-Math.PI/2,0);cam.up.set(0,0,-1);cam.position.set(0,0.62,0.0001);cam.lookAt(0,0,0);},{blur:0.2});
+ html(`<div class="serif"><span class="w" style="left:150px;top:200px">il</span><span class="w" style="left:260px;top:310px">tuo</span><span class="w" style="left:150px;top:450px">disegno</span><span class="w" style="right:200px;top:200px">può</span><span class="w" style="right:120px;top:320px">diventare</span><span class="w acc" style="right:160px;top:700px;font-size:150px">COSÌ</span></div>`);}
 if(S===3){ html(`<iframe src="../ui/dock-scene.html?t=2.8"></iframe>`); setTimeout(()=>window.DONE=true,1800);}
 if(S===4){ html(`<iframe src="../ui/dock-scene.html?t=8.1"></iframe>`); setTimeout(()=>window.DONE=true,1800);}
+// 5: confronto, solo due parole, due metà speculari
 if(S===5){ const [a,b]=await Promise.all([load('../asset/figurino-linea.png'),load('../asset/figurino-colore-fronte.png')]);
  const bb=im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let x0=1e9,x1=0,y0=1e9,y1=0;for(let y=0;y<c.height;y+=2)for(let xx=0;xx<c.width;xx+=2){const i=(y*c.width+xx)*4;if(d[i]<228||d[i+1]<228||d[i+2]<228){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y;}}return{x0,x1,y0,y1,w:x1-x0,h:y1-y0,cx:(x0+x1)/2};};
  const A=bb(a),B=bb(b),TH=1900,top=-30,CX=960;
- // stessa altezza e stesso asse per entrambe: simmetria perfetta attorno alla linea centrale
  const pos=(im,k,off)=>{const s=TH/k.h;return `left:${CX-k.cx*s-off}px;top:${top-k.y0*s}px;width:${im.width*s}px;height:${im.height*s}px`;};
- html(`<div class="grid"></div>
- <div style="position:absolute;left:0;top:0;width:${CX}px;height:1080px;overflow:hidden"><img src="${a.src}" style="position:absolute;${pos(a,A,0)};mix-blend-mode:multiply"></div>
- <div style="position:absolute;left:${CX}px;top:0;width:${1920-CX}px;height:1080px;overflow:hidden"><img src="${b.src}" style="position:absolute;${pos(b,B,CX)};mix-blend-mode:multiply"></div>
- <div style="position:absolute;left:${CX-1.5}px;top:0;width:3px;height:100%;background:var(--ruggine)"></div>
- <div style="position:absolute;left:${CX-34}px;top:520px;width:68px;height:68px;border-radius:50%;background:var(--ruggine);color:var(--gesso);font:700 30px var(--sf);display:flex;align-items:center;justify-content:center">⇆</div>
- <div class="serif" style="position:absolute;left:0;width:${CX}px;top:60px;text-align:center;font-size:58px">rovescio</div>
- <div class="serif" style="position:absolute;left:${CX}px;width:${1920-CX}px;top:60px;text-align:center;font-size:58px">dritto</div>
- <div class="mono" style="left:0;width:${CX}px;top:136px;text-align:center">come è fatto</div><div class="mono" style="left:${CX}px;width:${1920-CX}px;top:136px;text-align:center">come appare</div>
- <svg style="position:absolute;inset:0;width:1920px;height:1080px" fill="none" stroke="#8A4B2D" stroke-width="2"><g stroke-linecap="round">
-  <path d="M400 215 H890"/><circle cx="890" cy="215" r="5" fill="#8A4B2D"/><path d="M400 420 H800"/><circle cx="800" cy="420" r="5" fill="#8A4B2D"/><path d="M400 715 H790"/><circle cx="790" cy="715" r="5" fill="#8A4B2D"/>
-  <path d="M1520 215 H1030"/><circle cx="1030" cy="215" r="5" fill="#8A4B2D"/><path d="M1520 420 H1120"/><circle cx="1120" cy="420" r="5" fill="#8A4B2D"/><path d="M1520 715 H1130"/><circle cx="1130" cy="715" r="5" fill="#8A4B2D"/></g></svg>
- <div class="tag" style="left:120px;top:190px">collo alto · 2 snap</div><div class="tag" style="left:120px;top:395px">tasca a patta</div><div class="tag" style="left:120px;top:690px">costina</div>
- <div class="tag" style="right:120px;top:190px">canvas cerato</div><div class="tag" style="right:120px;top:395px">stampa tono su tono</div><div class="tag" style="right:120px;top:690px">costina carbone</div>`); setTimeout(()=>window.DONE=true,1200);}
-if(S===6){ await three(async({THREE,sc,cam})=>{sc.fog.near=4.5;sc.fog.far=9;
+ html(`<div class="mesh"></div>
+ <div style="position:absolute;left:0;top:0;width:${CX}px;height:1080px;overflow:hidden;mix-blend-mode:multiply"><img src="${a.src}" style="position:absolute;${pos(a,A,0)}"></div>
+ <div style="position:absolute;left:${CX}px;top:0;width:${1920-CX}px;height:1080px;overflow:hidden;mix-blend-mode:multiply"><img src="${b.src}" style="position:absolute;${pos(b,B,CX)}"></div>
+ <div class="grain"></div>
+ <div style="position:absolute;left:${CX-1.5}px;top:0;width:3px;height:100%;background:rgba(255,255,255,.85);box-shadow:0 0 24px rgba(30,27,24,.35)"></div>
+ <div style="position:absolute;left:${CX-38}px;top:${520}px;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 12px 30px rgba(30,27,24,.35);color:var(--ruggine);font:700 32px var(--sf);display:flex;align-items:center;justify-content:center">⇆</div>
+ <div class="serif" style="position:absolute;left:0;width:${CX}px;top:70px;text-align:center;font-size:64px">rovescio</div>
+ <div class="serif" style="position:absolute;left:${CX}px;width:${1920-CX}px;top:70px;text-align:center;font-size:64px">dritto</div>`); setTimeout(()=>window.DONE=true,1200);}
+// 6: tre tessuti in fila, simmetrici
+if(S===6){ await three(async({THREE,sc,cam})=>{
  const col=[[-0.82,0.55,null,0.8],[0,0,'#CDBBA0',0.8],[0.82,-0.55,'#2C4A32',0.5]];
  for(const [x,ry,hex,gain] of col){const ped=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.4,0.04,64),new THREE.MeshStandardMaterial({color:'#2F3A2E',roughness:0.8}));ped.position.set(x,0.02,0);ped.receiveShadow=true;ped.castShadow=true;sc.add(ped);
   await jacket(sc,{scale:0.66,hex,x,z:0,ry,gain});}
- cam.position.set(0,0.78,3.0);cam.lookAt(0,0.36,0);});
+ cam.position.set(0,0.78,3.0);cam.lookAt(0,0.36,0);},{blur:0.25});
  const sw=(c,n,x)=>`<div style="position:absolute;left:${x-200}px;width:400px;bottom:70px;display:flex;justify-content:center"><span class="pill"><span class="dot" style="background:${c}"></span>${n}</span></div>`;
  html(sw('#848789','Grigio Asfalto',404)+sw('#E6D7C7','Sabbia',960)+sw('#2C4A32','Verde Pino',1516));}
-if(S===7){ html(`<div class="grid" style="opacity:.8"></div><div class="serif" style="position:absolute;left:0;right:0;top:110px;text-align:center;font-size:118px;line-height:1.2"><div>Niente studio.</div><div>Niente team.</div><div>Solo un'<span class="acc">idea</span>.</div></div>
+// 9: giacca grigia frontale (miniatura per la scena 7)
+if(S===9){ await three(async({sc,cam})=>{await jacket(sc,{scale:0.9,hex:null,x:0,ry:0,y0:0.0});cam.position.set(0,0.46,1.55);cam.lookAt(0,0.43,0);},{blur:0.7}); }
+// 7: testi + sintesi (schizzo -> render -> 3D grigio)
+if(S===7){ html(`<div class="mesh"></div><div class="grain"></div><div class="serif" style="position:absolute;left:0;right:0;top:100px;text-align:center;font-size:118px;line-height:1.2"><div>Niente studio.</div><div>Niente team.</div><div>Solo un'<span class="acc">idea</span>.</div></div>
  <div class="card" style="left:200px;top:640px;width:460px;height:340px"><img src="../asset/figurino-linea.png" style="position:absolute;left:50%;top:-6%;height:210%;transform:translateX(-50%);mix-blend-mode:multiply"><span>schizzo</span></div>
  <div class="card" style="left:730px;top:640px;width:460px;height:340px"><img src="../asset/figurino-colore-fronte.png" style="position:absolute;left:50%;top:-6%;height:210%;transform:translateX(-50%)"><span>render</span></div>
- <div class="card" style="left:1260px;top:640px;width:460px;height:340px"><img src="stills/scena-6.png" style="position:absolute;left:50%;top:-4%;height:118%;transform:translateX(-50%) scale(2.0);transform-origin:50% 46%"><span>3D</span></div>
+ <div class="card" style="left:1260px;top:640px;width:460px;height:340px"><img src="stills/scena-3d.png" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover"><span>3D</span></div>
  <div style="position:absolute;left:676px;top:790px;font:600 36px var(--sf);color:var(--ruggine)">→</div><div style="position:absolute;left:1206px;top:790px;font:600 36px var(--sf);color:var(--ruggine)">→</div>`); setTimeout(()=>window.DONE=true,1400);}
-if(S===8){ await three(async({THREE,sc,cam})=>{await tab(sc,-0.30,0.0031,0.04,-Math.PI/2,0.2);blob(sc,0.5,0.4,0.0006,-0.30,0.04);props(sc,0.9);await jacket(sc,{scale:0.42,hex:null,x:0.22,ry:0.45});cam.position.set(-0.02,0.55,1.25);cam.lookAt(-0.04,0.13,0.02);}); }
+// 8: fermo finale: giacca frontale verso la camera
+if(S===8){ await three(async({THREE,sc,cam})=>{await tab(sc,-0.36,0.0031,0.06,-Math.PI/2,0.18);props(sc,0.9,{rx:-0.20,rz:0.30,rr:0.3,px:-0.10,pz:0.26,pr:0.5,sx:-0.55,sz:0.18});await jacket(sc,{scale:0.5,hex:null,x:0.14,z:0,ry:0});cam.position.set(-0.04,0.50,1.35);cam.lookAt(-0.04,0.14,0.02);},{blur:0.2}); }
 </script></body></html>
