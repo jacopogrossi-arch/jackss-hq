@@ -4,7 +4,7 @@
  "direction": "B — Studio tecnico, stile Inverso",
  "format": "16:9",
  "fps": 30,
- "duration_s": 27.656,
+ "duration_s": 28.594,
  "voice": {
   "source": "tts",
   "name": "Jacopo Prova (clone ElevenLabs)",
@@ -82,8 +82,8 @@
   {
    "id": "S02",
    "start": 2.812,
-   "end": 4.688,
-   "vo": "",
+   "end": 5.625,
+   "vo": "Il tuo disegno può diventare così.",
    "picture": "Camera sopra il tablet (vista dall'alto): figurino grande, parole nelle due colonne libere.",
    "elements": [
     {
@@ -116,13 +116,13 @@
     "un tic per parola",
     "colpo morbido su COSÌ"
    ],
-   "notes": "momento di respiro, nessuna voce",
+   "notes": "la voce dice quello che appare a schermo; COSÌ cade sulla parola «così»",
    "frame": "../storyboard/stills/scena-2.png"
   },
   {
    "id": "S03",
-   "start": 4.688,
-   "end": 9.375,
+   "start": 5.625,
+   "end": 10.312,
    "vo": "Faccio uno schizzo, e Claude me lo trasforma in un capo da vedere.",
    "picture": "Dock del Mac con icone vere su sfondo sfocato col figurino; Procreate si solleva con tooltip «non per questo» e sparisce; click su Claude.",
    "elements": [
@@ -157,8 +157,8 @@
   },
   {
    "id": "S04",
-   "start": 9.375,
-   "end": 12.656,
+   "start": 10.312,
+   "end": 13.594,
    "vo": "Gli passo il mio flat e gli dico cosa voglio.",
    "picture": "Terminale inchiostro con codice sabbia; chip flat.png allegato, prompt digitato, due righe di risposta.",
    "elements": [
@@ -192,8 +192,8 @@
   },
   {
    "id": "S05",
-   "start": 12.656,
-   "end": 16.406,
+   "start": 13.594,
+   "end": 17.344,
    "vo": "In pochi minuti, una linea è un capo che sembra vero.",
    "picture": "Figurino a metà: a sinistra a linea, a destra il render, cursore a scorrimento al centro, due parole.",
    "elements": [
@@ -226,8 +226,8 @@
   },
   {
    "id": "S06",
-   "start": 16.406,
-   "end": 20.625,
+   "start": 17.344,
+   "end": 21.562,
    "vo": "E lo provo in tre tessuti, senza comprare un metro di stoffa.",
    "picture": "Tre giacche 3D in fila su piedistalli: Grigio Asfalto, Sabbia, Verde Pino; pillole sotto.",
    "elements": [
@@ -260,8 +260,8 @@
   },
   {
    "id": "S07",
-   "start": 20.625,
-   "end": 24.375,
+   "start": 21.562,
+   "end": 25.312,
    "vo": "Niente studio. Niente team. Solo un'idea.",
    "picture": "Testo a pila a sinistra (righe precedenti spente), a destra tre card a cascata: schizzo, render, 3D grigio frontale.",
    "elements": [
@@ -295,8 +295,8 @@
   },
   {
    "id": "S08",
-   "start": 24.375,
-   "end": 27.656,
+   "start": 25.312,
+   "end": 28.594,
    "vo": "Nel video che sta uscendo ti mostro come si fa.",
    "picture": "Tavolo con la giacca 3D grigia frontale, il tablet, righello e matita. Nessun logo.",
    "elements": [
