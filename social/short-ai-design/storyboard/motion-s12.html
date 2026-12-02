@@ -1,0 +1,72 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Blocco 1: scene 1 e 2 in movimento (1920×1080)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gesso:#EFE9DD;--inchiostro:#1E1B18;--acc:#2C4A32;--sf:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif}
+*{margin:0;box-sizing:border-box}html,body{width:1920px;height:1080px;overflow:hidden;background:#EFE9DD}
+canvas{position:absolute;inset:0;width:1920px;height:1080px}
+.t{position:absolute;font-family:var(--sf);font-weight:700;letter-spacing:-0.03em;color:var(--inchiostro);line-height:1.05;text-shadow:0 4px 6px rgba(30,27,24,.16),0 26px 56px rgba(30,27,24,.30);will-change:transform,opacity,filter}
+.acc{color:var(--acc);text-shadow:0 4px 6px color-mix(in srgb,var(--acc) 28%,transparent),0 26px 56px color-mix(in srgb,var(--acc) 40%,transparent)}
+.w{display:inline-block}
+</style></head><body>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<div id="ov">
+ <div id="t1" class="t acc" style="left:130px;top:150px;font-size:168px;transform-origin:left center">Immagina…</div>
+ <div id="tl" class="t" style="left:90px;top:330px;font-size:112px;transform-origin:left center"><span class="w" id="w1">il tuo</span><br><span class="w" id="w2">disegno</span></div>
+ <div id="tr" class="t" style="right:80px;top:330px;font-size:112px;text-align:right;transform-origin:right center"><span class="w" id="w3">può</span><br><span class="w" id="w4">diventare</span></div>
+ <div id="tc" class="t acc" style="right:90px;top:640px;font-size:250px;transform-origin:right center"><span class="w" id="w5">COSÌ</span></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
+import {makeTablet} from '../ui/tablet.mjs';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,x)=>a+(b-a)*x;
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, eo=x=>1-Math.pow(1-x,4), ebo=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src;});
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(1920,1080); r.toneMapping=THREE.ACESFilmicToneMapping; r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; document.body.insertBefore(r.domElement,document.getElementById('ov'));
+const sc=new THREE.Scene();
+const hdr=await new Promise(res=>new RGBELoader().load('../asset/studio_small_09_1k.hdr',res)); hdr.mapping=THREE.EquirectangularReflectionMapping;
+const src=hdr.image.data,dst=new Uint16Array(src.length),DU=THREE.DataUtils,tint=[0.95,0.90,0.81];
+for(let i=0;i<src.length;i+=4){const L=0.2126*DU.fromHalfFloat(src[i])+0.7152*DU.fromHalfFloat(src[i+1])+0.0722*DU.fromHalfFloat(src[i+2]);dst[i]=DU.toHalfFloat(L*tint[0]);dst[i+1]=DU.toHalfFloat(L*tint[1]);dst[i+2]=DU.toHalfFloat(L*tint[2]);dst[i+3]=src[i+3];}
+const bg=hdr.clone(); bg.image={data:dst,width:hdr.image.width,height:hdr.image.height}; bg.needsUpdate=true;
+sc.background=bg; sc.backgroundBlurriness=0.12; sc.backgroundIntensity=0.95; sc.environment=hdr; sc.environmentIntensity=0.9;
+const fl=new THREE.Mesh(new THREE.CircleGeometry(9,96),new THREE.MeshStandardMaterial({color:'#E7DFCF',roughness:0.88})); fl.rotation.x=-Math.PI/2; fl.receiveShadow=true; sc.add(fl);
+const sun=new THREE.DirectionalLight('#fff1dc',2.0); sun.position.set(-0.7,1.5,0.9); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=6; const sh=sun.shadow.camera; sh.left=-1.2;sh.right=1.2;sh.top=1;sh.bottom=-1;sh.near=0.1;sh.far=6; sh.bias=-0.0004; sc.add(sun);
+const cam=new THREE.PerspectiveCamera(30,16/9,0.01,30);
+// schermo del tablet: il figurino a linea
+const im=await load('../asset/figurino-linea.png'),cv=document.createElement('canvas');cv.width=920;cv.height=1280;const x=cv.getContext('2d');x.fillStyle='#F6F1E6';x.fillRect(0,0,920,1280);const hh=1230,ww=im.width*hh/im.height;x.drawImage(im,(920-ww)/2,25,ww,hh);
+const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+const tab=makeTablet(THREE,{color:'#8A4B2D',w:0.178,h:0.248,screenTexture:tex}); tab.traverse(o=>{if(o.isMesh)o.castShadow=true}); sc.add(tab);
+const st=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.16,0.008),new THREE.MeshStandardMaterial({color:'#2b2724',roughness:0.6})); st.position.set(0,0.072,-0.075); st.rotation.x=0.42; st.castShadow=true; sc.add(st);
+// oggetti da tavolo
+const props=new THREE.Group();
+const rc=document.createElement('canvas');rc.width=1500;rc.height=160;const rx=rc.getContext('2d');rx.fillStyle='#E6D7C7';rx.fillRect(0,0,1500,160);rx.fillStyle='#1E1B18';for(let i=0;i<=30;i++){rx.fillRect(i*50,0,3,i%5===0?70:36);}rx.font='600 30px Arial';for(let i=0;i<=30;i+=5)rx.fillText(String(i),i*50+8,110);
+const rt=new THREE.CanvasTexture(rc);rt.colorSpace=THREE.SRGBColorSpace;const ruler=new THREE.Mesh(new THREE.BoxGeometry(0.30,0.0022,0.032),new THREE.MeshStandardMaterial({map:rt,roughness:0.6}));ruler.position.set(0.06,0.0012,0.17);ruler.rotation.y=-0.08;ruler.castShadow=true;props.add(ruler);
+const pen=new THREE.Group();const pb=new THREE.Mesh(new THREE.CylinderGeometry(0.004,0.004,0.16,6),new THREE.MeshStandardMaterial({color:'#8A4B2D',roughness:0.5}));pb.rotation.z=Math.PI/2;pen.add(pb);
+const pw=new THREE.Mesh(new THREE.ConeGeometry(0.004,0.022,6),new THREE.MeshStandardMaterial({color:'#E6D7C7',roughness:0.8}));pw.rotation.z=Math.PI/2;pw.position.x=-0.091;pen.add(pw);
+const pt=new THREE.Mesh(new THREE.ConeGeometry(0.0016,0.007,6),new THREE.MeshStandardMaterial({color:'#1E1B18'}));pt.rotation.z=Math.PI/2;pt.position.x=-0.1015;pen.add(pt);pen.position.set(0.20,0.0045,0.10);pen.rotation.y=0.5;pen.traverse(q=>{if(q.isMesh)q.castShadow=true});props.add(pen);
+[['#848789',0],['#E6D7C7',0.2],['#2C4A32',0.4]].forEach(([c,a],i)=>{const sw=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.0016,0.07),new THREE.MeshStandardMaterial({color:c,roughness:0.95}));sw.position.set(-0.24+i*0.012,0.0008+i*0.0017,0.06-i*0.004);sw.rotation.y=a-0.25;sw.castShadow=true;props.add(sw);});
+sc.add(props);
+const $=id=>document.getElementById(id);
+// parola che entra: blur-rise 0.4 s
+function word(el,t0,t,{rise=26,dur=0.4,over=false}={}){const u=clamp((t-t0)/dur);const e=over?ebo(u):eo(u);el.style.opacity=u>0?Math.min(1,u*2.5):0;el.style.transform=`translateY(${(1-e)*rise}px) scale(${over?lerp(1.35,1,e):1})`;el.style.filter=`blur(${(1-eo(u))*14}px)`;}
+const A={p:new THREE.Vector3(0.16,0.15,0.64),l:new THREE.Vector3(-0.11,0.105,0),u:new THREE.Vector3(0,1,0)}, Bv={p:new THREE.Vector3(0,0.62,0.0001),l:new THREE.Vector3(0,0,0),u:new THREE.Vector3(0,0,-1)};
+function setT(t){
+ // camera: bassa e ferma con push-in lento, poi sale sopra il tablet (2,3 → 4,5 s)
+ const c=eio(clamp((t-2.3)/2.2));
+ const push=lerp(0,0.035,clamp(t/2.3));
+ cam.position.lerpVectors(A.p.clone().add(new THREE.Vector3(-0.03*push/0.035,0,-push)),Bv.p,c);
+ const look=new THREE.Vector3().lerpVectors(A.l,Bv.l,c); cam.up.lerpVectors(A.u,Bv.u,c).normalize(); cam.lookAt(look);
+ // il tablet si stende sul tavolo mentre la camera sale
+ const u=eio(clamp((t-2.25)/1.4));
+ tab.rotation.set(lerp(-0.32,-Math.PI/2,u),0,0); tab.position.set(0,lerp(0.128,0.0031,u),lerp(-0.02,0,u)); st.visible=u<0.15;
+ const pr=1-eio(clamp((t-2.5)/0.5)); props.scale.setScalar(Math.max(pr,0.0001)); props.visible=pr>0.01;
+ r.render(sc,cam);
+ // testi
+ const p=(t<2.45)?Math.min(1,(t-0.12)/0.5):1-clamp((t-2.45)/0.3);
+ $('t1').style.opacity=t<0.12?0:Math.max(0,p); $('t1').style.transform=`perspective(1500px) rotateY(9deg) translateY(${(t<2.45?(1-eo(clamp((t-0.12)/0.5)))*30:0)}px)`; $('t1').style.filter=`blur(${t<2.45?(1-eo(clamp((t-0.12)/0.5)))*16:clamp((t-2.45)/0.3)*10}px)`;
+ $('tl').style.transform='perspective(1500px) rotateY(10deg)'; $('tr').style.transform='perspective(1500px) rotateY(-10deg)'; $('tc').style.transform='perspective(1500px) rotateY(-10deg)';
+ word($('w1'),3.08,t); word($('w2'),3.52,t); word($('w3'),4.08,t); word($('w4'),4.28,t);
+ word($('w5'),4.80,t,{rise:0,dur:0.5,over:true});
+}
+window.setT=setT; window.DONE=true;
+</script></body></html>
