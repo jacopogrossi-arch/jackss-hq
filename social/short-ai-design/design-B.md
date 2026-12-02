@@ -8,7 +8,8 @@
 | gesso | `#EFE9DD` | fondo principale, flash, testi su scuro |
 | inchiostro | `#1E1B18` | testi su chiaro, fondo del terminale (niente nero puro) |
 | bosco | `#2F3A2E` | ombre della scena, barra dello split, sfondo del 3D |
-| ruggine | `#8A4B2D` | UNA parola chiave per scena, glow del prompt, il cursore dello split |
+| ruggine | `#8A4B2D` | Solo oggetti 3D (matita, bordo del tablet), mai sui testi |
+| **Verde Pino** (accento) | `#2C4A32` | UNA parola chiave per scena, il pulsante dello split. Sul terminale scuro la sua tinta chiara `#7FB08A` (glow del prompt). Dalla cartella cromatica di Roue Libre; scelto il 02/12/2026 al posto della ruggine |
 | sabbia | `#B9AE98` | griglia da cartamodello, linee sottili, pillole |
 
 ## Tipografia

@@ -4,7 +4,7 @@
 | # | Tempo | Mondo | Immagine e camera | Voce | Testo a schermo |
 |---|---|---|---|---|---|
 | 1 | 0,0–4,0 | **Tavolo** | Hook in frame 0: il tavolo, il tablet con il figurino a linea sullo schermo. La camera spinge piano. | «Immagina di avere un'idea per una giacca.» | «Immagina…» (sale, sfuma) |
-| 2 | 4,0–8,5 | **Parole attorno al tablet** | La camera si inclina, le parole arrivano una per volta attorno allo schermo, l'ultima grande in ruggine. | — (respiro) | «il · tuo · disegno · può · diventare · **COSÌ**» |
+| 2 | 4,0–8,5 | **Parole attorno al tablet** | La camera si inclina, le parole arrivano una per volta attorno allo schermo, l'ultima grande in Verde Pino. | — (respiro) | «il · tuo · disegno · può · diventare · **COSÌ**» |
 | 3 | 8,5–15,0 | **Dock** | Dive nel tablet, il dock sale. Cursore su Chrome, Notion, ChatGPT. Procreate si solleva, tooltip «non per questo», poof. Il cursore va su Claude, click. | «Faccio uno schizzo, e Claude me lo trasforma in un capo da vedere.» | tooltip «non per questo» |
 | 4 | 15,0–21,0 | **Terminale** | Zoom nell'icona, flash gesso, fondo scuro con codice. Il prompt si digita. | «Gli passo il mio flat e gli dico cosa voglio.» | prompt: «trasforma questo flat in un render fotorealistico» |
 | 5 | 21,0–29,0 | **Split CAD \| render** | Il punto di luce si apre: a sinistra il figurino a linea, a destra il render. Il cursore a scorrimento va avanti e indietro. | «In pochi minuti, una linea è un capo che sembra vero.» | etichette piccole: «rovescio» (a sinistra, il disegno) e «dritto» (a destra, il render) |
