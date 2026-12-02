@@ -36,10 +36,12 @@ const cam=new THREE.PerspectiveCamera(30,16/9,0.01,30);
 // schermo del tablet: il figurino a linea
 const im=await load('../asset/figurino-linea.png'),cv=document.createElement('canvas');cv.width=920;cv.height=1280;const x=cv.getContext('2d');x.fillStyle='#F6F1E6';x.fillRect(0,0,920,1280);const hh=1230,ww=im.width*hh/im.height;x.drawImage(im,(920-ww)/2,25,ww,hh);
 const imR=await load('../asset/giacca-fronte.png');
-let lastW=-1;
-function drawScreen(w){ // w 0..1: da disegno a render, con linea di scansione
- if(w===lastW)return;lastW=w;
- x.globalCompositeOperation='source-over';x.fillStyle='#F6F1E6';x.fillRect(0,0,920,1280);x.drawImage(im,(920-ww)/2,25,ww,hh);
+let lastW='';
+function drawScreen(w,d=1){ // d: il disegno si traccia; w 0..1: da disegno a render, con linea di scansione
+ const key=w+'|'+d; if(key===lastW)return;lastW=key;
+ x.globalCompositeOperation='source-over';x.fillStyle='#F6F1E6';x.fillRect(0,0,920,1280);
+ x.save();x.beginPath();x.rect(0,0,920,d*1290);x.clip();x.drawImage(im,(920-ww)/2,25,ww,hh);x.restore();
+ if(d<1){const py=d*1290,px=460+Math.sin(d*38)*300*(1-d*0.3);const g=x.createRadialGradient(px,py,0,px,py,60);g.addColorStop(0,'rgba(44,74,50,.95)');g.addColorStop(.25,'rgba(44,74,50,.35)');g.addColorStop(1,'rgba(44,74,50,0)');x.fillStyle=g;x.fillRect(px-60,py-60,120,120);}
  if(w>0){const y=w*1450-90;x.save();x.beginPath();x.rect(0,0,920,Math.max(0,y));x.clip();
   const g=x.createLinearGradient(0,0,0,1280);g.addColorStop(0,'#929496');g.addColorStop(1,'#7b7d7f');x.fillStyle=g;x.fillRect(0,0,920,1280);x.drawImage(imR,0,180,920,920);x.restore();
   const b=x.createLinearGradient(0,y-70,0,y+10);b.addColorStop(0,'rgba(239,233,221,0)');b.addColorStop(.85,'rgba(239,233,221,.9)');b.addColorStop(1,'rgba(44,74,50,.0)');x.fillStyle=b;x.fillRect(0,y-70,920,80);}
@@ -50,11 +52,11 @@ const st=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.16,0.008),new THREE.MeshSta
 // oggetti da tavolo
 const props=new THREE.Group();
 const rc=document.createElement('canvas');rc.width=1500;rc.height=160;const rx=rc.getContext('2d');rx.fillStyle='#E6D7C7';rx.fillRect(0,0,1500,160);rx.fillStyle='#1E1B18';for(let i=0;i<=30;i++){rx.fillRect(i*50,0,3,i%5===0?70:36);}rx.font='600 30px Arial';for(let i=0;i<=30;i+=5)rx.fillText(String(i),i*50+8,110);
-const rt=new THREE.CanvasTexture(rc);rt.colorSpace=THREE.SRGBColorSpace;const ruler=new THREE.Mesh(new THREE.BoxGeometry(0.30,0.0022,0.032),new THREE.MeshStandardMaterial({map:rt,roughness:0.6}));ruler.position.set(0.06,0.0012,0.17);ruler.rotation.y=-0.08;ruler.castShadow=true;props.add(ruler);
+const rt=new THREE.CanvasTexture(rc);rt.colorSpace=THREE.SRGBColorSpace;const ruler=new THREE.Mesh(new THREE.BoxGeometry(0.30,0.0022,0.032),new THREE.MeshStandardMaterial({map:rt,roughness:0.6}));ruler.position.set(0.06,0.0012,0.17);ruler.rotation.y=-0.08;ruler.castShadow=true;ruler.userData={x:ruler.position.x,y:ruler.position.y};props.add(ruler);
 const pen=new THREE.Group();const pb=new THREE.Mesh(new THREE.CylinderGeometry(0.004,0.004,0.16,6),new THREE.MeshStandardMaterial({color:'#8A4B2D',roughness:0.5}));pb.rotation.z=Math.PI/2;pen.add(pb);
 const pw=new THREE.Mesh(new THREE.ConeGeometry(0.004,0.022,6),new THREE.MeshStandardMaterial({color:'#E6D7C7',roughness:0.8}));pw.rotation.z=Math.PI/2;pw.position.x=-0.091;pen.add(pw);
-const pt=new THREE.Mesh(new THREE.ConeGeometry(0.0016,0.007,6),new THREE.MeshStandardMaterial({color:'#1E1B18'}));pt.rotation.z=Math.PI/2;pt.position.x=-0.1015;pen.add(pt);pen.position.set(0.20,0.0045,0.10);pen.rotation.y=0.5;pen.traverse(q=>{if(q.isMesh)q.castShadow=true});props.add(pen);
-[['#848789',0],['#E6D7C7',0.2],['#2C4A32',0.4]].forEach(([c,a],i)=>{const sw=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.0016,0.07),new THREE.MeshStandardMaterial({color:c,roughness:0.95}));sw.position.set(-0.24+i*0.012,0.0008+i*0.0017,0.06-i*0.004);sw.rotation.y=a-0.25;sw.castShadow=true;props.add(sw);});
+const pt=new THREE.Mesh(new THREE.ConeGeometry(0.0016,0.007,6),new THREE.MeshStandardMaterial({color:'#1E1B18'}));pt.rotation.z=Math.PI/2;pt.position.x=-0.1015;pen.add(pt);pen.position.set(0.20,0.0045,0.10);pen.rotation.y=0.5;pen.traverse(q=>{if(q.isMesh)q.castShadow=true});pen.userData={x:pen.position.x,y:pen.position.y};props.add(pen);
+const sws=[];[['#848789',0],['#E6D7C7',0.2],['#2C4A32',0.4]].forEach(([c,a],i)=>{const sw=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.0016,0.07),new THREE.MeshStandardMaterial({color:c,roughness:0.95}));sw.position.set(-0.24+i*0.012,0.0008+i*0.0017,0.06-i*0.004);sw.rotation.y=a-0.25;sw.castShadow=true;sw.userData.y=sw.position.y;sw.userData.x=sw.position.x;sws.push(sw);props.add(sw);});
 sc.add(props);
 const $=id=>document.getElementById(id);
 // parola che entra: blur-rise 0.4 s
@@ -63,18 +65,24 @@ const A={p:new THREE.Vector3(0.16,0.15,0.64),l:new THREE.Vector3(-0.11,0.105,0),
 function setT(t){
  // camera: bassa e ferma con push-in lento, poi sale sopra il tablet (2,3 → 4,5 s)
  const c=eio(clamp((t-2.3)/2.2));
- const push=lerp(0,0.035,clamp(t/2.3));
- cam.position.lerpVectors(A.p.clone().add(new THREE.Vector3(-0.03*push/0.035,0,-push)),Bv.p,c);
+ const dl=eo(clamp(t/2.6));
+ const base=A.p.clone().add(new THREE.Vector3(lerp(0.20,0,dl),lerp(-0.02,0,dl),lerp(0.18,-0.035,dl)));
+ cam.position.lerpVectors(base,Bv.p,c);
  if(t>4.2){const d=eio(clamp((t-4.2)/1.56));cam.position.y-=0.05*d;}
  const look=new THREE.Vector3().lerpVectors(A.l,Bv.l,c); cam.up.lerpVectors(A.u,Bv.u,c).normalize();
  if(t>3.0){const rl=Math.sin((t-3.0)*1.5)*0.035*clamp((t-3.0)/0.6);cam.up.x+=rl;cam.up.normalize();}
  cam.lookAt(look);
  // il tablet si stende sul tavolo mentre la camera sale
  const u=eio(clamp((t-2.25)/1.4));
- tab.rotation.set(lerp(-0.32,-Math.PI/2,u),0,0); tab.position.set(0,lerp(0.128,0.0031,u),lerp(-0.02,0,u)); st.visible=u<0.15;
+ const en=clamp((t-0.05)/0.75),off=(1-ebo(en))*0.30;
+ tab.rotation.set(lerp(-0.32,-Math.PI/2,u)+(1-eo(en))*-0.35,0,0); tab.position.set(0,lerp(0.128,0.0031,u)+off,lerp(-0.02,0,u)); st.visible=u<0.15; st.position.y=0.072+off;
+ const hop=(a,b)=>{const q=clamp((t-a)/b);return q<=0?-1:q;};
+ {const q=clamp((t-0.25)/0.55);ruler.position.x=ruler.userData.x+(1-eo(q))*0.45;ruler.visible=q>0;
+  const q2=clamp((t-0.50)/0.6);pen.position.y=pen.userData.y+(1-ebo(q2))*0.20;pen.rotation.y=0.5+(1-eo(q2))*1.2;pen.visible=q2>0;
+  sws.forEach((sw,i)=>{const q3=clamp((t-0.70-i*0.24)/0.5);sw.position.y=sw.userData.y+(1-ebo(q3))*0.22;sw.visible=q3>0;});}
  const pr=1-eio(clamp((t-2.5)/0.5)); props.scale.setScalar(Math.max(pr,0.0001)); props.visible=pr>0.01;
  // COSÌ: il disegno diventa render
- const wp=clamp((t-4.80)/0.5);drawScreen(wp<=0?0:eio(wp));
+ const wp=clamp((t-4.80)/0.5);drawScreen(wp<=0?0:eio(wp),clamp((t-0.35)/1.9));
  const pop=t>4.8?Math.sin(clamp((t-4.8)/0.5)*Math.PI)*0.07:0;tab.scale.setScalar(1+pop);
  $('fl').style.opacity=t>4.8?Math.max(0,0.45*(1-(t-4.8)/0.22)):0;
  r.render(sc,cam);
