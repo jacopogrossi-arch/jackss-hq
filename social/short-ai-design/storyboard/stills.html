@@ -40,10 +40,10 @@ async function three(build,{blur=0.5,exposure=1.0,h=null}={}){
  const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(1920,1080); r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=exposure; r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; document.body.insertBefore(r.domElement,ov);
  const sc=new THREE.Scene();
  // sfondo HDRI (Poly Haven, CC0): studio fotografico, sfocato
- const hdr=await new Promise(res=>new RGBELoader().load('../asset/'+(new URLSearchParams(location.search).get('h')||h||'venice_sunset_1k')+'.hdr',res)); hdr.mapping=THREE.EquirectangularReflectionMapping;
- sc.background=hdr; sc.backgroundBlurriness=blur; sc.backgroundIntensity=0.95; sc.environment=hdr; sc.environmentIntensity=0.7;
- const fl=new THREE.Mesh(new THREE.CircleGeometry(9,96),new THREE.MeshStandardMaterial({color:'#34432F',roughness:0.72,metalness:0})); fl.rotation.x=-Math.PI/2; fl.receiveShadow=true; sc.add(fl);
- const sun=new THREE.DirectionalLight('#fff7ee',2.6); sun.position.set(-0.7,1.5,0.9); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=6; const sh=sun.shadow.camera; sh.left=-1.8;sh.right=1.8;sh.top=1.4;sh.bottom=-1.4;sh.near=0.1;sh.far=7; sh.bias=-0.0004; sc.add(sun);
+ const hdr=await new Promise(res=>new RGBELoader().load('../asset/'+(new URLSearchParams(location.search).get('h')||h||'studio_small_09_1k')+'.hdr',res)); hdr.mapping=THREE.EquirectangularReflectionMapping;
+ sc.background=hdr; sc.backgroundBlurriness=blur; sc.backgroundIntensity=0.95; sc.environment=hdr; sc.environmentIntensity=0.9;
+ const fl=new THREE.Mesh(new THREE.CircleGeometry(9,96),new THREE.MeshStandardMaterial({color:'#E7DFCF',roughness:0.88,metalness:0})); fl.rotation.x=-Math.PI/2; fl.receiveShadow=true; sc.add(fl);
+ const sun=new THREE.DirectionalLight('#fff1dc',2.0); sun.position.set(-0.7,1.5,0.9); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=6; const sh=sun.shadow.camera; sh.left=-1.8;sh.right=1.8;sh.top=1.4;sh.bottom=-1.4;sh.near=0.1;sh.far=7; sh.bias=-0.0004; sc.add(sun);
  const cam=new THREE.PerspectiveCamera(30,16/9,0.01,30);
  await build({THREE,sc,cam});
  r.render(sc,cam); window.DONE=true;
@@ -71,10 +71,10 @@ function props(sc,s=1,o={}){const g=new THREE.Group();
 if(S===1){ await three(async({THREE,sc,cam})=>{await tab(sc,0.0,0.128,-0.02,-0.32,0.0);
  const st=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.16,0.008),new THREE.MeshStandardMaterial({color:'#2b2724',roughness:0.6}));st.position.set(0,0.072,-0.075);st.rotation.x=0.42;st.castShadow=true;sc.add(st);
  props(sc,1,{rx:0.06,rz:0.17,rr:-0.08,px:0.20,pz:0.10,pr:0.5,sx:-0.24,sz:0.06});cam.position.set(0.26,0.15,0.64);cam.lookAt(0.0,0.105,0.0);},{blur:0.12});
- html(`<div class="serif" style="position:absolute;left:150px;top:140px;font-size:58px;color:#FBF7EE;text-shadow:0 2px 14px rgba(30,27,24,.45)">Immagina…</div>`);}
+ html(`<div class="serif acc" style="position:absolute;left:150px;top:140px;font-size:58px">Immagina…</div>`);}
 // 2: la camera sale: tablet visto dall'alto, figurino grande
 if(S===2){ await three(async({sc,cam})=>{await tab(sc,0,0.0031,0,-Math.PI/2,0);cam.up.set(0,0,-1);cam.position.set(0,0.62,0.0001);cam.lookAt(0,0,0);},{blur:0.2});
- html(`<div class="serif" style="color:#FBF7EE"><span class="w" style="left:240px;top:330px">il tuo</span><span class="w" style="left:200px;top:400px">disegno</span><span class="w" style="right:250px;top:330px">può</span><span class="w" style="right:190px;top:400px">diventare</span><span class="w big" style="right:150px;top:690px;font-size:130px;color:#E8905F;text-shadow:0 3px 4px rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.35)">COSÌ</span></div>`);}
+ html(`<div class="serif"><span class="w" style="left:240px;top:330px">il tuo</span><span class="w" style="left:200px;top:400px">disegno</span><span class="w" style="right:250px;top:330px">può</span><span class="w" style="right:190px;top:400px">diventare</span><span class="w acc big" style="right:150px;top:690px;font-size:130px">COSÌ</span></div>`);}
 if(S===3){ html(`<iframe src="../ui/dock-scene.html?t=2.8"></iframe>`); setTimeout(()=>window.DONE=true,1800);}
 if(S===4){ html(`<iframe src="../ui/dock-scene.html?t=8.1"></iframe>`); setTimeout(()=>window.DONE=true,1800);}
 // 5: confronto, solo due parole, due metà speculari
@@ -82,7 +82,7 @@ if(S===5){ const [a,b]=await Promise.all([load('../asset/figurino-linea.png'),lo
  const bb=im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let x0=1e9,x1=0,y0=1e9,y1=0;for(let y=0;y<c.height;y+=2)for(let xx=0;xx<c.width;xx+=2){const i=(y*c.width+xx)*4;if(d[i]<228||d[i+1]<228||d[i+2]<228){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y;}}return{x0,x1,y0,y1,w:x1-x0,h:y1-y0,cx:(x0+x1)/2};};
  const A=bb(a),B=bb(b),TH=1900,top=-30,CX=960;
  const pos=(im,k,off)=>{const s=TH/k.h;return `left:${CX-k.cx*s-off}px;top:${top-k.y0*s}px;width:${im.width*s}px;height:${im.height*s}px`;};
- html(`<div class="sky"></div>
+ html(`<div class="mesh"></div>
  <div style="position:absolute;left:0;top:0;width:${CX}px;height:1080px;overflow:hidden;mix-blend-mode:multiply"><img src="${a.src}" style="position:absolute;${pos(a,A,0)}"></div>
  <div style="position:absolute;left:${CX}px;top:0;width:${1920-CX}px;height:1080px;overflow:hidden;mix-blend-mode:multiply"><img src="${b.src}" style="position:absolute;${pos(b,B,CX)}"></div>
  <div class="grain"></div>
@@ -93,7 +93,7 @@ if(S===5){ const [a,b]=await Promise.all([load('../asset/figurino-linea.png'),lo
 // 6: tre tessuti in fila, simmetrici
 if(S===6){ await three(async({THREE,sc,cam})=>{
  const col=[[-0.82,0.55,null,0.8],[0,0,'#CDBBA0',0.8],[0.82,-0.55,'#2C4A32',0.5]];
- for(const [x,ry,hex,gain] of col){const ped=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.4,0.04,64),new THREE.MeshStandardMaterial({color:'#E6DFCF',roughness:0.8}));ped.position.set(x,0.02,0);ped.receiveShadow=true;ped.castShadow=true;sc.add(ped);
+ for(const [x,ry,hex,gain] of col){const ped=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.4,0.04,64),new THREE.MeshStandardMaterial({color:'#2F3A2E',roughness:0.8}));ped.position.set(x,0.02,0);ped.receiveShadow=true;ped.castShadow=true;sc.add(ped);
   await jacket(sc,{scale:0.66,hex,x,z:0,ry,gain});}
  cam.position.set(0,0.78,3.0);cam.lookAt(0,0.36,0);},{blur:0.25});
  const sw=(c,n,x)=>`<div style="position:absolute;left:${x-200}px;width:400px;bottom:70px;display:flex;justify-content:center"><span class="pill"><span class="dot" style="background:${c}"></span>${n}</span></div>`;
