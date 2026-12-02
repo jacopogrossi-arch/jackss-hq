@@ -65,6 +65,11 @@ const m=glb.scene.clone(true);m.rotation.y=-Math.PI/2;m.traverse(o=>{if(o.isMesh
 {const b=new THREE.Box3().setFromObject(m);m.position.y=-b.min.y;m.position.x=0.14-(b.min.x+b.max.x)/2;m.position.z=-(b.min.z+b.max.z)/2;}
 const jg=new THREE.Group();jg.add(m);jg.position.set(0,0,0);sc.add(jg);
 function word(el,t0,t,{rise=30,dur=0.45}={}){const u=clamp((t-t0)/dur);el.style.opacity=u>0?Math.min(1,u*2.5):0;el.style.transform=`translateY(${(1-eo(u))*rise}px)`;el.style.filter=`blur(${(1-eo(u))*16}px)`;}
+const imR=await load('../asset/giacca-fronte.png');let lastW=-1;
+function drawScr(w){if(w===lastW)return;lastW=w;x.fillStyle='#F6F1E6';x.fillRect(0,0,920,1280);{const hh=1230,ww=im.width*hh/im.height;x.drawImage(im,(920-ww)/2,25,ww,hh);}
+ if(w>0){const y=w*1450-90;x.save();x.beginPath();x.rect(0,0,920,Math.max(0,y));x.clip();const g=x.createLinearGradient(0,0,0,1280);g.addColorStop(0,'#929496');g.addColorStop(1,'#7b7d7f');x.fillStyle=g;x.fillRect(0,0,920,1280);x.drawImage(imR,0,180,920,920);x.restore();
+  const bl=x.createLinearGradient(0,y-70,0,y+10);bl.addColorStop(0,'rgba(239,233,221,0)');bl.addColorStop(.85,'rgba(239,233,221,.9)');bl.addColorStop(1,'rgba(239,233,221,0)');x.fillStyle=bl;x.fillRect(0,y-70,920,80);}
+ tex.needsUpdate=true;}
 const T7=3.84;
 function setT(t){
  let fo=0;
@@ -87,10 +92,18 @@ function setT(t){
  r.domElement.style.display=t>=3.3?'block':'none';
  if(t>=3.3){
   const u=clamp((t-3.5)/0.5);r.domElement.style.filter=`blur(${(1-eo(u))*18}px)`;
-  const zc=lerp(1.75,1.50,eio(clamp(ts/3.4)));
-  cam.position.set(lerp(-0.12,-0.04,eio(clamp(ts/3.4))),lerp(0.54,0.50,eio(clamp(ts/3.4))),zc);cam.lookAt(-0.04,0.17,0.02);
-  jg.rotation.y=Math.sin(ts*1.1)*0.10*Math.exp(-ts*0.5);
+  const k=eio(clamp(ts/3.4)), kk=eo(clamp(ts/3.4));
+  // la camera gira ad arco attorno alla giacca e si abbassa, lo sguardo segue la giacca
+  const ang=lerp(-0.55,0.0,kk), rad=lerp(1.95,1.22,k), cx0=0.05;
+  cam.position.set(cx0+Math.sin(ang)*rad,lerp(0.66,0.46,k),Math.cos(ang)*rad);
+  cam.lookAt(lerp(0.02,0.03,k),lerp(0.20,0.19,k),0.02);
+  // la giacca ruota fino a guardare la camera, poi respira appena
+  jg.rotation.y=lerp(-1.1,0,eo(clamp(ts/2.4)))+0.03*Math.sin(ts*1.2)*clamp((ts-2.4)/0.5);
   jg.position.y=(1-ebo(clamp(ts/0.9)))*0.05;
+  // la luce scorre e sposta le ombre
+  sun.position.set(lerp(-1.3,-0.5,k),1.5,lerp(0.4,1.0,k));
+  // sul tablet il disegno diventa render (eco di «COSÌ»)
+  drawScr(eio(clamp((ts-1.1)/0.6)));
   r.render(sc,cam);
  }
  $('fl').style.opacity=fo;
