@@ -59,7 +59,7 @@ const P=Array.from({length:14},(_,i)=>{const p=document.createElement('div');p.c
 const typed=document.getElementById('typed'), caret=document.getElementById('caret'), box=document.getElementById('box');
 function pcInit(){const r=el.pro.getBoundingClientRect();PC=[r.left+r.width/2,r.top+r.height/2];}
 function center(id){const r=el[id].getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];}
-function render(t){ if(!PC){dock.style.transform='translateX(-50%)';pcInit();}
+function render(t){ stage.style.transform='';stage.style.transformOrigin='0 0'; if(!PC){dock.style.transform='translateX(-50%)';pcInit();}
  // 1) dock che sale (0-0.7)
  const up=outc(seg(t,0,.7)); dock.style.transform=`translateX(-50%) translateY(${(1-up)*320}px)`; dock.style.opacity=clamp(up*1.6);
  // layout: icona Procreate sparisce dopo il poof, il dock si richiude
@@ -95,6 +95,11 @@ function render(t){ if(!PC){dock.style.transform='translateX(-50%)';pcInit();}
   else stage.style.filter='';
  } else stage.style.filter='';
  cur.style.transform=`translate(${pos[0]-8}px,${pos[1]-6}px)`; cur.style.opacity=t>5.0?0:1;
+ // camera che segue il cursore: sta sempre sull'icona sotto il cursore (zoom ~2x), si sposta di icona in icona
+ if(t<5.3){const zs=lerp(1.5,2.15,outc(seg(t,0,.9)))+ .35*Math.sin(Math.PI*seg(t,4.45,4.75))*0 ;
+  const fx=pos[0], fy=pos[1];
+  let tx=960-fx*zs, ty=640-fy*zs; tx=clamp(tx,1920*(1-zs),0); ty=clamp(ty,1080*(1-zs),0);
+  stage.style.transform=`translate(${tx}px,${ty}px) scale(${zs})`;}
  // flash gesso 5.15-5.6
  document.getElementById('flash').style.opacity= t<5.15?0: t<5.3? seg(t,5.15,5.3): 1-ease(seg(t,5.35,5.9));
  // terminale 5.3 in poi
@@ -110,7 +115,7 @@ function render(t){ if(!PC){dock.style.transform='translateX(-50%)';pcInit();}
 }
 window.render=render; window.TOTAL=TOTAL;
 // Per il montaggio: tempo del video (S3 4,8 s + S4 3,36 s = 8,16 s) -> tempo interno della scena (0-9 s)
-window.setT=t=>render(t<4.8?t*5.3/4.8:5.3+(t-4.8)*3.7/3.36);
+window.setT=t=>{if(t>=4.8)return render(5.3+(t-4.8)*3.7/3.36);const u=t*4.9/4.8;render(u<3.6?u:u+0.4);}; // salta 0,4 s di tempo morto dopo lo sbuffo
 Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;}))).then(()=>document.fonts.ready).then(()=>{window.DONE=true;});
 const q=new URLSearchParams(location.search);
 if(q.has('t'))render(parseFloat(q.get('t')));
