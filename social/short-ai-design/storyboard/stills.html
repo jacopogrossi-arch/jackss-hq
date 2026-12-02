@@ -9,6 +9,8 @@ canvas,iframe{position:absolute;inset:0;width:1920px;height:1080px;border:0}
 .w{color:inherit}
 .big{text-shadow:0 3px 4px rgba(30,27,24,.16),0 18px 40px rgba(138,75,45,.28)}
 .dim{opacity:.36}
+.impact{font-weight:700;letter-spacing:-0.03em;text-shadow:0 4px 6px rgba(30,27,24,.16),0 26px 56px rgba(30,27,24,.30)}
+.impact.acc{text-shadow:0 4px 6px rgba(138,75,45,.25),0 26px 56px rgba(138,75,45,.38)}
 .acc{color:var(--ruggine)}
 .w{position:absolute;font-size:50px;line-height:1.1}
 .pill{display:inline-flex;align-items:center;gap:14px;padding:12px 26px;border-radius:40px;font:500 30px var(--sf);color:var(--inchiostro);background:rgba(255,255,255,.55);backdrop-filter:blur(16px);border:1.5px solid rgba(255,255,255,.75);box-shadow:0 12px 30px rgba(30,27,24,.18)}
@@ -70,11 +72,13 @@ function props(sc,s=1,o={}){const g=new THREE.Group();
 // 1: camera bassa sul tavolo, figurino già riconoscibile
 if(S===1){ await three(async({THREE,sc,cam})=>{await tab(sc,0.0,0.128,-0.02,-0.32,0.0);
  const st=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.16,0.008),new THREE.MeshStandardMaterial({color:'#2b2724',roughness:0.6}));st.position.set(0,0.072,-0.075);st.rotation.x=0.42;st.castShadow=true;sc.add(st);
- props(sc,1,{rx:0.06,rz:0.17,rr:-0.08,px:0.20,pz:0.10,pr:0.5,sx:-0.24,sz:0.06});cam.position.set(0.26,0.15,0.64);cam.lookAt(0.0,0.105,0.0);},{blur:0.12});
- html(`<div class="serif acc" style="position:absolute;left:150px;top:140px;font-size:58px">Immagina…</div>`);}
+ props(sc,1,{rx:0.06,rz:0.17,rr:-0.08,px:0.20,pz:0.10,pr:0.5,sx:-0.24,sz:0.06});cam.position.set(0.16,0.15,0.64);cam.lookAt(-0.11,0.105,0.0);},{blur:0.12});
+ html(`<div class="serif acc impact" style="position:absolute;left:130px;top:150px;font-size:168px;line-height:1;transform:perspective(1500px) rotateY(9deg);transform-origin:left center">Immagina…</div>`);}
 // 2: la camera sale: tablet visto dall'alto, figurino grande
 if(S===2){ await three(async({sc,cam})=>{await tab(sc,0,0.0031,0,-Math.PI/2,0);cam.up.set(0,0,-1);cam.position.set(0,0.62,0.0001);cam.lookAt(0,0,0);},{blur:0.2});
- html(`<div class="serif"><span class="w" style="left:240px;top:330px">il tuo</span><span class="w" style="left:200px;top:400px">disegno</span><span class="w" style="right:250px;top:330px">può</span><span class="w" style="right:190px;top:400px">diventare</span><span class="w acc big" style="right:150px;top:690px;font-size:130px">COSÌ</span></div>`);}
+ html(`<div class="serif impact" style="position:absolute;left:90px;top:330px;font-size:112px;line-height:1.05;transform:perspective(1500px) rotateY(10deg);transform-origin:left center">il tuo<br>disegno</div>
+ <div class="serif impact" style="position:absolute;right:80px;top:330px;font-size:112px;line-height:1.05;text-align:right;transform:perspective(1500px) rotateY(-10deg);transform-origin:right center">può<br>diventare</div>
+ <div class="serif acc impact" style="position:absolute;right:90px;top:640px;font-size:250px;line-height:1;transform:perspective(1500px) rotateY(-10deg);transform-origin:right center">COSÌ</div>`);}
 if(S===3){ html(`<iframe src="../ui/dock-scene.html?t=2.8"></iframe>`); setTimeout(()=>window.DONE=true,1800);}
 if(S===4){ html(`<iframe src="../ui/dock-scene.html?t=8.1"></iframe>`); setTimeout(()=>window.DONE=true,1800);}
 // 5: confronto, solo due parole, due metà speculari
@@ -88,8 +92,8 @@ if(S===5){ const [a,b]=await Promise.all([load('../asset/figurino-linea.png'),lo
  <div class="grain"></div>
  <div style="position:absolute;left:${CX-1.5}px;top:0;width:3px;height:100%;background:rgba(255,255,255,.85);box-shadow:0 0 24px rgba(30,27,24,.35)"></div>
  <div style="position:absolute;left:${CX-38}px;top:${520}px;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 12px 30px rgba(30,27,24,.35);color:var(--ruggine);font:700 32px var(--sf);display:flex;align-items:center;justify-content:center">⇆</div>
- <div class="serif dim" style="position:absolute;left:0;width:${CX}px;top:80px;text-align:center;font-size:44px">rovescio</div>
- <div class="serif acc" style="position:absolute;left:${CX}px;width:${1920-CX}px;top:80px;text-align:center;font-size:44px">dritto</div>`); setTimeout(()=>window.DONE=true,1200);}
+ <div class="serif impact dim" style="position:absolute;left:0;width:${CX}px;top:70px;text-align:center;font-size:96px">rovescio</div>
+ <div class="serif acc impact" style="position:absolute;left:${CX}px;width:${1920-CX}px;top:70px;text-align:center;font-size:96px">dritto</div>`); setTimeout(()=>window.DONE=true,1200);}
 // 6: tre tessuti in fila, simmetrici
 if(S===6){ await three(async({THREE,sc,cam})=>{
  const col=[[-0.82,0.55,null,0.8],[0,0,'#CDBBA0',0.8],[0.82,-0.55,'#2C4A32',0.5]];
