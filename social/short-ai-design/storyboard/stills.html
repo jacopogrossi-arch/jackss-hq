@@ -1,0 +1,64 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Stills</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--gesso:#EFE9DD;--inchiostro:#1E1B18;--bosco:#2F3A2E;--ruggine:#8A4B2D;--sabbia:#B9AE98}
+*{margin:0;box-sizing:border-box}html,body{width:1920px;height:1080px;overflow:hidden;background:var(--gesso)}
+canvas,iframe{position:absolute;inset:0;width:1920px;height:1080px;border:0}
+.serif{font-family:"Instrument Serif",Georgia,serif;color:var(--inchiostro)}
+.rom{position:relative;display:inline-block;padding:26px 0}
+.rom::before,.rom::after{content:"";position:absolute;left:-6px;right:-6px;height:2px;background:currentColor;opacity:.8}
+.rom::before{top:0}.rom::after{bottom:0}
+.acc{color:var(--ruggine)}
+.w{position:absolute;font-size:96px;line-height:1}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:12px 26px;border:2px solid var(--sabbia);border-radius:40px;font:500 30px "IBM Plex Sans",sans-serif;color:var(--inchiostro);background:rgba(239,233,221,.88)}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid rgba(30,27,24,.3)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(185,174,152,.45) 2px,transparent 2px),linear-gradient(90deg,rgba(185,174,152,.45) 2px,transparent 2px);background-size:60px 60px}
+</style></head><body>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<div id="ov"></div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {makeTablet} from '../ui/tablet.mjs';
+const S=+new URLSearchParams(location.search).get('s'), ov=document.getElementById('ov');
+const html=h=>{ov.innerHTML=h};
+const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src;});
+async function three(build){
+ const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(1920,1080); r.toneMapping=THREE.ACESFilmicToneMapping; r.shadowMap.enabled=true; document.body.insertBefore(r.domElement,ov);
+ const sc=new THREE.Scene(); sc.background=new THREE.Color('#EFE9DD'); sc.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
+ const c=document.createElement('canvas'); c.width=c.height=2048; const x=c.getContext('2d'); x.fillStyle='#EFE9DD'; x.fillRect(0,0,2048,2048); x.strokeStyle='rgba(185,174,152,.6)'; x.lineWidth=2;
+ for(let i=0;i<=32;i++){const p=i*64; x.beginPath();x.moveTo(p,0);x.lineTo(p,2048);x.stroke();x.beginPath();x.moveTo(0,p);x.lineTo(2048,p);x.stroke();}
+ const tx=new THREE.CanvasTexture(c); tx.colorSpace=THREE.SRGBColorSpace; tx.anisotropy=8;
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(4,4),new THREE.MeshStandardMaterial({map:tx,roughness:1,metalness:0})); fl.rotation.x=-Math.PI/2; fl.receiveShadow=true; sc.add(fl);
+ const sun=new THREE.DirectionalLight('#fff4e4',2.2); sun.position.set(-0.6,1.4,0.9); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); const sh=sun.shadow.camera; sh.left=-1;sh.right=1;sh.top=1;sh.bottom=-1;sh.near=0.1;sh.far=5; sh.bias=-0.0005; sc.add(sun);
+ sc.fog=new THREE.Fog('#EFE9DD',1.4,3.2); const cam=new THREE.PerspectiveCamera(30,16/9,0.01,20);
+ await build({THREE,sc,cam});
+ r.render(sc,cam); window.DONE=true;
+}
+const lineTex=async(src)=>{const im=await load(src),c=document.createElement('canvas');c.width=1280;c.height=920;const x=c.getContext('2d');x.fillStyle='#EFE9DD';x.fillRect(0,0,1280,920);const h=860,w=im.width*h/im.height;x.drawImage(im,(1280-w)/2,30,w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
+const blob=(sc,w,h,y)=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),g=x.createRadialGradient(128,128,10,128,128,128);g.addColorStop(0,'rgba(30,27,24,.35)');g.addColorStop(1,'rgba(30,27,24,0)');x.fillStyle=g;x.fillRect(0,0,256,256);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=y;sc.add(m);};
+const jacket=async(sc,scale,tint)=>{const g=await new Promise(r=>new GLTFLoader().load('../asset/giacca-100k.glb',r)),m=g.scene;m.rotation.y=-Math.PI/2+0.45;
+ m.scale.setScalar(scale);const b2=new THREE.Box3().setFromObject(m);m.position.y=-b2.min.y+0.04;m.position.x=-(b2.min.x+b2.max.x)/2;
+ m.traverse(o=>{if(o.isMesh){o.castShadow=true;if(tint){o.material.color.set(tint).multiplyScalar(2.1);}}});sc.add(m);return m;};
+const tab=async(sc,x,y,z,rx,rz)=>{const t=makeTablet(THREE,{color:'#8A4B2D',screenTexture:await lineTex('../asset/figurino-linea.png')});t.rotation.x=rx;t.rotation.z=rz||0;t.position.set(x,y,z);t.traverse(o=>{if(o.isMesh)o.castShadow=true});sc.add(t);return t;};
+if(S===1){ await three(async({sc,cam})=>{await tab(sc,0.055,0.0031,0.06,-Math.PI/2,0.08);blob(sc,0.5,0.4,0.0006);cam.position.set(0.03,0.40,0.40);cam.lookAt(0.0,0,0.02);});
+ html(`<div class="serif" style="position:absolute;left:150px;top:150px;font-size:150px"><span class="rom">Immagina…</span></div>`);}
+if(S===2){ await three(async({sc,cam})=>{await tab(sc,0,0.09,0,-Math.PI/2+0.35,0);blob(sc,0.5,0.4,0.0006);cam.position.set(0,0.2,0.62);cam.lookAt(0,0.07,0);});
+ html(`<div class="serif"><span class="w" style="left:110px;top:150px">il</span><span class="w" style="left:210px;top:260px">tuo</span><span class="w" style="left:120px;top:400px;font-style:italic">disegno</span><span class="w" style="right:140px;top:170px">può</span><span class="w" style="right:90px;top:290px;font-style:italic">diventare</span><span class="w acc" style="right:130px;top:700px;font-size:190px">COSÌ</span></div>`);}
+if(S===3){ html(`<iframe src="../ui/dock-scene.html?t=2.8"></iframe>`); setTimeout(()=>window.DONE=true,1500);}
+if(S===4){ html(`<iframe src="../ui/dock-scene.html?t=7.45"></iframe>`); setTimeout(()=>window.DONE=true,1500);}
+if(S===5){ const [a,b]=await Promise.all([load('../asset/figurino-linea.png'),load('../asset/figurino-colore-fronte.png')]);
+ const p=0.5, W=1920, H=1080, ih=2200, aw=a.width*ih/a.height, bw=b.width*ih/b.height, cx=W/2;
+ html(`<div class="grid"></div><img src="${a.src}" style="position:absolute;left:${cx-aw/2}px;top:-170px;height:${ih}px">
+ <div style="position:absolute;inset:0;clip-path:inset(0 0 0 ${W*p}px)"><div style="position:absolute;inset:0;background:var(--gesso)"></div><div class="grid"></div><img src="${b.src}" style="position:absolute;left:${cx-bw/2}px;top:-170px;height:${ih}px"></div>
+ <div style="position:absolute;left:${W*p-1}px;top:0;width:3px;height:100%;background:var(--ruggine)"></div>
+ <div style="position:absolute;left:${W*p-34}px;top:${H/2-34}px;width:68px;height:68px;border-radius:50%;background:var(--ruggine);color:var(--gesso);font:700 30px 'IBM Plex Sans';display:flex;align-items:center;justify-content:center">⇆</div>
+ <div class="serif" style="position:absolute;left:130px;top:80px;font-size:64px;font-style:italic"><span class="rom" style="padding:18px 0">rovescio</span></div>
+ <div class="serif" style="position:absolute;right:130px;top:80px;font-size:64px;font-style:italic"><span class="rom" style="padding:18px 0">dritto</span></div>`); setTimeout(()=>window.DONE=true,900);}
+if(S===6){ await three(async({sc,cam})=>{const ped=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.62,0.04,64),new THREE.MeshStandardMaterial({color:'#2F3A2E',roughness:0.8}));ped.position.y=0.02;ped.receiveShadow=true;ped.castShadow=true;sc.add(ped);sc.fog.near=3.2;sc.fog.far=7;await jacket(sc,0.95,'#E6D7C7');cam.position.set(0.15,0.95,2.4);cam.lookAt(0,0.48,0);});
+ const sw=(c,n)=>`<span class="pill"><span class="dot" style="background:${c}"></span>${n}</span>`;
+ html(`<div style="position:absolute;left:0;right:0;bottom:70px;display:flex;justify-content:center;gap:28px">${sw('#848789','Grigio Asfalto')}${sw('#E6D7C7','Sabbia')}${sw('#2C4A32','Verde Pino')}</div>`);}
+if(S===7){ html(`<div class="grid" style="opacity:.8"></div><div class="serif" style="position:absolute;left:0;right:0;top:250px;text-align:center;font-size:150px;line-height:1.25"><div><span class="rom" style="padding:22px 0">Niente studio.</span></div><div>Niente team.</div><div>Solo un'<span class="acc" style="font-style:italic">idea</span>.</div></div>`); setTimeout(()=>window.DONE=true,900);}
+if(S===8){ await three(async({sc,cam})=>{await tab(sc,-0.28,0.0031,0.05,-Math.PI/2,0.25);blob(sc,0.5,0.4,0.0006);const m=await jacket(sc,0.5,'#E6D7C7');m.position.x+=0.28;cam.position.set(0.05,0.62,1.55);cam.lookAt(0.0,0.2,0);}); }
+</script></body></html>

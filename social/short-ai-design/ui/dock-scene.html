@@ -18,7 +18,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--inchiostro
 #flash{position:absolute;inset:0;background:var(--gesso);opacity:0;z-index:30}
 #term{position:absolute;inset:0;background:#1E1B18;opacity:0;z-index:10;overflow:hidden}
 #code{position:absolute;inset:-40px;font:24px/34px "IBM Plex Mono",ui-monospace,Menlo,monospace;color:#B9AE98;opacity:.28;white-space:pre;filter:blur(1.2px)}
-#box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1000px;height:112px;border-radius:26px;border:2px solid rgba(138,75,45,.85);background:rgba(30,27,24,.85);display:flex;align-items:center;padding:0 34px;gap:22px;font:36px "IBM Plex Mono",ui-monospace,Menlo,monospace;color:#EFE9DD;overflow:hidden;white-space:nowrap}
+#box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1200px;height:112px;border-radius:26px;border:2px solid rgba(138,75,45,.85);background:rgba(30,27,24,.85);display:flex;align-items:center;padding:0 34px;gap:22px;font:36px "IBM Plex Mono",ui-monospace,Menlo,monospace;color:#EFE9DD;overflow:hidden;white-space:nowrap}
 #box .star{color:#c06a43;font-size:44px}
 #caret{display:inline-block;width:20px;height:40px;background:#f1ebe3;vertical-align:-6px;margin-left:4px}
 #dot{position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px;border-radius:50%;background:radial-gradient(circle,#ffd7b8 0%,#e8825b 35%,transparent 70%);opacity:0;z-index:12}
@@ -96,7 +96,7 @@ function render(t){ if(!PC){dock.style.transform='translateX(-50%)';pcInit();}
  // box: compare 5.6, digita 5.9-7.3, invio 7.5, si riduce a punto 7.7-8.2
  const bx=outc(seg(t,5.5,5.95)); const n=Math.floor(TXT.length*clamp((t-5.95)/1.35));
  typed.textContent=TXT.slice(0,n); caret.style.opacity=(Math.floor(t*2.2)%2)?0:1;
- const sh=ease(seg(t,7.7,8.2)); box.style.opacity=t<5.5?0:(1-sh); box.style.width=(1000*(0.7+0.3*bx)*(1-sh*.85))+'px'; box.style.borderColor=t>7.5&&t<7.7?'#ffcfb0':'rgba(190,110,80,.7)';
+ const sh=ease(seg(t,7.7,8.2)); box.style.opacity=t<5.5?0:(1-sh); box.style.width=(1200*(0.7+0.3*bx)*(1-sh*.85))+'px'; box.style.borderColor=t>7.5&&t<7.7?'#ffcfb0':'rgba(190,110,80,.7)';
  document.getElementById('dot').style.opacity=sh;
 }
 window.render=render; window.TOTAL=TOTAL;
