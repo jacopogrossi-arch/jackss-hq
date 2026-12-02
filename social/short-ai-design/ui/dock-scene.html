@@ -68,19 +68,27 @@ function render(t){ stage.style.transform='';stage.style.transformOrigin='0 0'; 
  // zoom di base delle icone al passaggio del cursore
  Object.values(el).forEach(e=>{e.style.transform='';e.querySelector('.tip').style.opacity=0;});
  // percorso cursore: [t,id]
- const path=[[0.4,null,[1500,760]],[1.0,'web'],[1.4,'note'],[1.8,'gpt'],[2.3,'pro'],[3.9,'cla'],[4.5,'cla']];
+ const path=[[0.4,null,[1500,760]],[1.0,'web'],[1.4,'note'],[1.8,'gpt'],[2.3,'pro']];
  let pos=[1500,760];
  for(let i=0;i<path.length-1;i++){const [t0,i0,p0]=path[i],[t1,i1]=path[i+1];
   if(t>=t0&&t<=t1){const a=p0||center(i0),b=center(i1);pos=[lerp(a[0],b[0],ease(seg(t,t0,t1))),lerp(a[1],b[1],ease(seg(t,t0,t1)))];}
   else if(t>t1)pos=center(i1);}
  // hover + tooltip
- let hov=null; if(t>.9&&t<1.35)hov='web'; else if(t>1.35&&t<1.75)hov='note'; else if(t>1.75&&t<2.2)hov='gpt'; else if(t>2.2&&t<3.0)hov='pro'; else if(t>4.2&&t<4.75)hov='cla';
+ let hov=null; if(t>.9&&t<1.35)hov='web'; else if(t>1.35&&t<1.75)hov='note'; else if(t>1.75&&t<2.2)hov='gpt'; else if(t>2.2&&t<3.0)hov='pro'; else if(t>3.58&&t<4.75)hov='cla';
  if(hov){const s=1+.22*Math.sin(Math.PI*clamp(0.5+0.5*(1)))*1; el[hov].style.transform='translateY(-18px) scale(1.22)';tipOf(hov).style.opacity=1;}
  // Procreate: presa e rimozione 2.4-3.0
  if(t>2.5&&t<3.0){const l=ease(seg(t,2.5,2.95)); el.pro.style.transform=`translateY(${-200*l}px) scale(1.1)`; el.pro.style.zIndex=9;
    tipOf('pro').textContent='non per questo'; tipOf('pro').style.opacity=1;
    pos=[center('pro')[0],center('pro')[1]];}
  if(t<=2.5)tipOf('pro').textContent='Procreate';
+ // dopo lo sbuffo il cursore parte ad arco da dove stava Procreate verso Claude, con un po' di inerzia e un piccolo rimbalzo all'arrivo
+ if(t>=3.0&&PC){const PE=[PC[0],PC[1]-200],EN=center('cla'),u=seg(t,3.0,3.6);
+  const c1=1.5,eb=1+(c1+1)*Math.pow(u-1,3)+c1*Math.pow(u-1,2); // easeOutBack
+  const ctl=[PE[0]+(EN[0]-PE[0])*0.35,PE[1]-130], v=Math.max(0,eb);
+  const bz=(a,c,b,k)=>(1-k)*(1-k)*a+2*(1-k)*k*c+k*k*b;
+  pos=[bz(PE[0],ctl[0],EN[0],v),bz(PE[1],ctl[1],EN[1],v)];
+  // piccolo salto di Claude quando il dock si richiude
+  const hp=seg(t,3.2,3.7); el.cla.style.transform=(hov==='cla'?'translateY(-18px) scale(1.22)':`translateY(${-16*Math.sin(Math.PI*hp)}px)`);}
  // poof 3.0-3.6
  const pf=seg(t,3.0,3.6);
  if(PC){poof.style.left=PC[0]+'px'; poof.style.top=(PC[1]-200)+'px';}
