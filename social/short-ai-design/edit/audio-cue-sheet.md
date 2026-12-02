@@ -1,4 +1,4 @@
-# Audio: voce, musica, SFX (animatic v3, 02/12/2026, 28,6 s)
+# Audio: voce, musica, SFX (animatic v4, 02/12/2026, 29,4 s)
 *Ritmo dei reel di riferimento: voci una dopo l'altra, tagli sui battiti a 128 bpm.*
 
 ## Voce: clone «Jacopo Prova» (ElevenLabs, `eleven_v4`, voice_id `0CeJTHP08UsLHht7KIni`)
@@ -7,19 +7,17 @@
 | Scena | Inizio nel video | Durata | Testo |
 |---|---|---|---|
 | S01 | 0,15 s | 2,5 s | Immagina di avere un'idea per una giacca. |
-| S02 | 2,85 s | 2,3 s | Il tuo disegno può diventare così. |
-| S03 | 5,76 s | 4,1 s | Faccio uno schizzo, e Claude me lo trasforma in un capo da vedere. |
-| S04 | 10,40 s | 2,9 s | Gli passo il mio flat, e gli dico cosa voglio. |
-| S05 | 13,68 s | 3,6 s | In pochi minuti, una linea è un capo che sembra vero. |
-| S06 | 17,43 s | 3,7 s | E lo provo in tre tessuti, senza comprare un metro di stoffa. |
-| S07 | 21,65 s | 3,6 s | Niente studio. Niente team. Solo un'idea. |
-| S08 | 25,40 s | 2,7 s | Nel video che sta uscendo, ti mostro come si fa. |
+| S02 | 3,20 s | 2,3 s | Il tuo disegno può diventare così. |
+| S03 | 6,05 s | 4,1 s | Faccio uno schizzo, e Claude me lo trasforma in un capo da vedere. |
+| S04 | 10,75 s | 2,9 s | Gli passo il mio flat, e gli dico cosa voglio. |
+| S05 | 13,88 s | 3,6 s | In pochi minuti, una linea è un capo che sembra vero. |
+| S06 | 18,05 s | 3,7 s | E lo provo in tre tessuti, senza comprare un metro di stoffa. |
+| S07 | 22,25 s | 3,6 s | Niente studio. Niente team. Solo un'idea. |
+| S08 | 26,40 s | 2,7 s | Nel video che sta uscendo, ti mostro come si fa. |
 
-Pausa più lunga tra due voci: 0,64 s (tra S02 e S03). Tutte le altre sono sotto 0,52 s.
-
-## Musica (Epidemic Sound), scartata «Reaching Out» (troppo lenta e sognante)
-**«The Plan (Instrumental Version)»**, Heyson, **128 bpm**, tech house, senza voce, id `185b21ad-5392-45af-80d2-47bebf530ee1` (sicura, motivante, energica). Un battito = 0,469 s; i tagli cadono sui battiti 6, 12, 22, 29, 37, 46, 54, 61.
-Alternative: «SSStutter» (126 bpm, `9510d6bd-1265-4172-bed1-bebbe35e2c21`), «Deep in the Chimney» (126 bpm, `15775ecc-353a-4e9b-92fc-1df97ffd3b53`), «MAGIC BROTH» (144 bpm, funk allegro, `7c8a42fc-e59f-41ea-bcd8-c08e3e1dd845`).
+## Musica (Epidemic Sound): «Casual Chic», la stessa dell'ultimo video (promo T1MLINE, 25/11)
+**«Casual Chic»**, Ava Low, **115 bpm**, senza voce, scura, elettronica (id `ccb9fca9-da28-3766-9fb2-78f6cd23712d`). Struttura misurata: intro (0-7 s), **silenzio di 1 s (7-8 s)**, poi **attacco forte** a 8,0 s. Nell'animatic il brano parte dal secondo 3,08: il silenzio cade sotto «…diventare» e l'attacco su **«così»** (4,92 s), insieme al colpo e alla parola COSÌ a schermo. I tagli stanno sulla griglia dei battiti agganciata a quell'attacco (0,522 s a battito).
+Scartate: «Reaching Out» (troppo lenta), «The Plan» (non gli piaceva). Alternative cupe, jazz: «Hotel Lalo» (125 bpm, dark jazz, `a6d57ec3-cb02-405d-af2a-14931d1555aa`), «Late Night Friends» (90 bpm, dark jazz, `85d9d408-0936-4d2c-969e-4a776e648ba0`).
 
 ## SFX (Epidemic Sound)
 | Suono | id | Dove |
@@ -35,4 +33,4 @@ Alternative: «SSStutter» (126 bpm, `9510d6bd-1265-4172-bed1-bebbe35e2c21`), «
 **Tempi degli effetti:** ricalcolati sulla griglia a 128 bpm (vedi `mix2.py` nel lavoro locale). **Limite:** il connettore Epidemic non permette il download dei file (permesso negato), quindi nell'animatic ci sono le anteprime a bassa qualità. Per il montaggio finale vanno scaricati dal tuo account Epidemic con questi id.
 
 ## Mix
-Voci normalizzate a -16 LUFS ciascuna, musica sotto la voce con sidechain, limitatore. Master: **-13,9 LUFS, picco -1,5 dBTP**, 28,6 s.
+Voci normalizzate a -16 LUFS ciascuna, musica sotto la voce con sidechain, limitatore. Master: **-13,9 LUFS, picco -1,6 dBTP**, 29,4 s.
