@@ -97,10 +97,10 @@ setFabric(JL,'grigio');setFabric(JR,'verde');setFabric(JC,'grigio');
 for(const n of ['sabbia','verde','grigio'])for(const o of JC.metas){setFabric(JC,n);} // precalcola le texture
 setFabric(JC,'grigio');
 const T5=3.84;let curFab='grigio';
-function setT(t){
+function setT(t,force5){
  const f=$('fl');let fo=0;
  {const o=`translate(${(t*977)%120}px,${(t*613)%120}px)`;$('grL').style.transform=o;$('grD').style.transform=o;$('grL').style.display=t<T5?'block':'none';$('grD').style.display=t<T5?'none':'block';}
- if(t<T5){
+ if(t<T5||force5){
   // ---- scena 5
   $('s5').style.display='block';r.domElement.style.display='none';$('s6').style.display='none';
   const x=sx(t);
@@ -111,12 +111,11 @@ function setT(t){
   word($('tA'),0.12,t);word($('tB'),0.32,t);
   $('tA').style.opacity=parseFloat($('tA').style.opacity)*clamp((wl-260)/220)*0.45; // «disegno» spento
   $('tB').style.opacity=parseFloat($('tB').style.opacity)*clamp((wr-260)/220);
-  const z=1+0.05*clamp(t/T5)+(t>3.5?0.45*eio(clamp((t-3.5)/0.34)):0);
-  $('s5').style.transform=`scale(${z})`;$('s5').style.filter=t>3.5?`blur(${eio(clamp((t-3.5)/0.34))*14}px)`:'';
-  {const cs=$('cps');const A1=[0.45,2.0,'in pochi minuti'],A2=[2.05,3.5,'una linea diventa un capo <span class="acc">vero</span>'];
+  $('s5').style.transform=`scale(${1+0.05*clamp(t/T5)})`;$('s5').style.filter='';
+  {const cs=$('cps');const A1=[0.45,2.0,'in pochi minuti'],A2=[2.05,3.95,'una linea diventa un capo <span class="acc">vero</span>'];
    const on=t>=A1[0]&&t<A1[1]?A1:(t>=A2[0]&&t<A2[1]?A2:null);const cp=$('cp');
    if(!on){cp.style.opacity=0;}else{if(cs.dataset.k!==on[2]){cs.innerHTML=on[2];cs.dataset.k=on[2];}const u=clamp((t-on[0])/0.4),o=clamp((t-(on[1]-0.2))/0.2);cp.style.opacity=Math.min(1,u*2.5)*(1-o);cp.style.transform=`translateY(${(1-eo(u))*30}px)`;cp.style.filter=`blur(${(1-eo(u))*14}px)`;}}
-  fo=t<0.3?0.9*(1-t/0.3):(t>3.5?eio(clamp((t-3.5)/0.34)):0);
+  fo=0;
  }else{
   const ts=t-T5;
   $('s5').style.display='none';r.domElement.style.display='block';$('s6').style.display='block';$('cp').style.opacity=0;
@@ -127,7 +126,6 @@ function setT(t){
   const pp=Math.max(pulse(0.45),pulse(1.05));
   JC.g.scale.setScalar(1+0.05*pp);
   fo=Math.max(fo,0.35*pp);
-  if(ts<0.35)fo=Math.max(fo,1-ts/0.35); // flash di arrivo dalla scena 5
   // camera: parte stretta sulla giacca centrale, poi pull-out sulle tre
   const c=eio(clamp((ts-1.3)/1.3));
   cam.position.set(0,lerp(0.50,0.78,c),lerp(1.35,3.0,c));cam.lookAt(0,lerp(0.37,0.36,c),0);
@@ -145,5 +143,5 @@ function setT(t){
  }
  f.style.opacity=fo;$('vig').style.opacity=1-clamp(fo);
 }
-window.setT=setT;window.DONE=true;
+window.setT=setT;window.setS5=t=>setT(t,true);window.DONE=true;
 </script></body></html>

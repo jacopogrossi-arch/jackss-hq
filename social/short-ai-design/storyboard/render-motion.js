@@ -1,4 +1,4 @@
-// Uso: node render-motion.js <pagina.html> <cartella-frame> <t0> <t1> [fps=30]
+// Uso: node render-motion.js <pagina.html> <cartella-frame> <t0> <t1> [fps=30] [funzione=setT]
 const {chromium}=require('playwright'); const fs=require('fs'), path=require('path');
 const ROOT=path.resolve(__dirname,'..');
 const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.glb':'model/gltf-binary','.svg':'image/svg+xml','.hdr':'application/octet-stream'};
@@ -13,7 +13,7 @@ const p=await ctx.newPage();p.on('pageerror',e=>console.log('ERR',e.message.slic
 await p.goto('http://sb.local/storyboard/'+page);
 await p.waitForFunction('window.DONE',{timeout:180000});await p.evaluate('document.fonts.ready');
 const n=Math.round((t1-t0)*fps);
-for(let i=0;i<n;i++){const t=t0+i/fps;await p.evaluate(`window.setT(${t})`);
+for(let i=0;i<n;i++){const t=t0+i/fps;await p.evaluate(`window.${process.argv[7]||'setT'}(${t})`);
  await p.screenshot({path:path.join(out,String(i).padStart(4,'0')+'.jpg'),type:'jpeg',quality:93});
  if(i%20==0)console.log('frame',i,'/',n);}
 await b.close();})();
