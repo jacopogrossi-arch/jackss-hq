@@ -1,0 +1,331 @@
+{
+ "schema": "polyghost.storyboard/1",
+ "title": "L'AI nel design (Short 16:9)",
+ "direction": "B — Studio tecnico, stile Inverso",
+ "format": "16:9",
+ "fps": 30,
+ "duration_s": 46.0,
+ "voice": {
+  "source": "tts",
+  "name": "Jacopo Prova (clone ElevenLabs)",
+  "words": ""
+ },
+ "design": {
+  "palette": [
+   "#EFE9DD",
+   "#1E1B18",
+   "#2F3A2E",
+   "#8A4B2D",
+   "#B9AE98",
+   "#2C4A32"
+  ],
+  "fonts": [
+   "SF Pro"
+  ],
+  "look": "gesso e sabbia, inchiostro per il testo, Verde Pino come unico accento, ruggine solo sugli oggetti"
+ },
+ "must": [
+  "figurino a linea",
+  "Procreate",
+  "non per questo",
+  "Claude",
+  "render fotorealistico",
+  "rovescio",
+  "dritto",
+  "Grigio Asfalto",
+  "Sabbia",
+  "Verde Pino",
+  "Niente studio"
+ ],
+ "never": [
+  "logo",
+  "handle",
+  "il mio brand",
+  "Claude fa il 3D"
+ ],
+ "scenes": [
+  {
+   "id": "S01",
+   "start": 0.0,
+   "end": 4.0,
+   "vo": "Immagina di avere un'idea per una giacca.",
+   "picture": "Tablet verticale in piedi sul tavolo con il figurino a linea sullo schermo, sfondo HDRI di studio sfocato, righello, matita e tre campioni davanti.",
+   "elements": [
+    {
+     "what": "tablet con figurino",
+     "where": "destra, centro verticale",
+     "size": "36 % altezza"
+    },
+    {
+     "what": "titolo «Immagina…»",
+     "where": "sinistra, y 15 %",
+     "size": "168 px, Verde Pino, bold con ombra"
+    }
+   ],
+   "motion": {
+    "in": "transition:blur-rise-word",
+    "curve": "easeOutQuint",
+    "dur_f": 18,
+    "overshoot": "0 %",
+    "during": "push-in lento 1.00→1.05",
+    "camera": "bassa, 3/4, poi inizia a salire",
+    "out": "transition:macro-dive-camera"
+   },
+   "onscreen_text": "Immagina…",
+   "sound": [
+    "aria di musica",
+    "un tic sulla parola"
+   ],
+   "notes": "frame 0 già interessante: il tablet col figurino",
+   "frame": "../storyboard/stills/scena-1.png"
+  },
+  {
+   "id": "S02",
+   "start": 4.0,
+   "end": 8.5,
+   "vo": "",
+   "picture": "Camera sopra il tablet (vista dall'alto): figurino grande, parole nelle due colonne libere.",
+   "elements": [
+    {
+     "what": "«il tuo disegno»",
+     "where": "colonna sinistra, y 30 %",
+     "size": "112 px, inchiostro"
+    },
+    {
+     "what": "«può diventare»",
+     "where": "colonna destra, y 30 %",
+     "size": "112 px, inchiostro"
+    },
+    {
+     "what": "«COSÌ»",
+     "where": "destra in basso",
+     "size": "250 px, Verde Pino"
+    }
+   ],
+   "motion": {
+    "in": "transition:word-blur-in-stagger",
+    "curve": "easeOutQuint",
+    "dur_f": 12,
+    "overshoot": "0 %",
+    "during": "le parole una alla volta, COSÌ per ultima",
+    "camera": "arriva in alto sopra il tablet",
+    "out": "transition:polyghost-showcase-monitor-zoom-through"
+   },
+   "onscreen_text": "il tuo disegno può diventare COSÌ",
+   "sound": [
+    "un tic per parola",
+    "colpo morbido su COSÌ"
+   ],
+   "notes": "momento di respiro, nessuna voce",
+   "frame": "../storyboard/stills/scena-2.png"
+  },
+  {
+   "id": "S03",
+   "start": 8.5,
+   "end": 15.0,
+   "vo": "Faccio uno schizzo, e Claude me lo trasforma in un capo da vedere.",
+   "picture": "Dock del Mac con icone vere su sfondo sfocato col figurino; Procreate si solleva con tooltip «non per questo» e sparisce; click su Claude.",
+   "elements": [
+    {
+     "what": "dock",
+     "where": "basso, centro",
+     "size": "34 % larghezza"
+    },
+    {
+     "what": "tooltip",
+     "where": "sopra l'icona",
+     "size": "30 px"
+    }
+   ],
+   "motion": {
+    "in": "transition:zoom-through-ui-element",
+    "curve": "easeInExpo",
+    "dur_f": 18,
+    "overshoot": "0 %",
+    "during": "cursore su Chrome, Notion, ChatGPT; Procreate sale e svanisce",
+    "camera": "fermo, il dock sale",
+    "out": "transition:light-burst-arrival"
+   },
+   "onscreen_text": "non per questo",
+   "sound": [
+    "whoosh",
+    "click",
+    "poof"
+   ],
+   "notes": "la gag: il disegno resta a mano, il render no",
+   "frame": "../storyboard/stills/scena-3.png"
+  },
+  {
+   "id": "S04",
+   "start": 15.0,
+   "end": 21.0,
+   "vo": "Gli passo il mio flat e gli dico cosa voglio.",
+   "picture": "Terminale inchiostro con codice sabbia; chip flat.png allegato, prompt digitato, due righe di risposta.",
+   "elements": [
+    {
+     "what": "prompt",
+     "where": "centro",
+     "size": "36 px mono"
+    },
+    {
+     "what": "chip flat.png",
+     "where": "sopra il prompt a sinistra",
+     "size": "26 px"
+    }
+   ],
+   "motion": {
+    "in": "transition:light-burst-arrival",
+    "curve": "easeOutQuint",
+    "dur_f": 12,
+    "overshoot": "0 %",
+    "during": "digitazione 0,9 s, invio con glow",
+    "camera": "fermo",
+    "out": "transition:light-burst-arrival"
+   },
+   "onscreen_text": "trasforma questo flat in un render fotorealistico",
+   "sound": [
+    "tasti",
+    "invio"
+   ],
+   "notes": "il prompt dice solo ciò che Claude fa: un render",
+   "frame": "../storyboard/stills/scena-4.png"
+  },
+  {
+   "id": "S05",
+   "start": 21.0,
+   "end": 29.0,
+   "vo": "In pochi minuti, una linea è un capo che sembra vero.",
+   "picture": "Figurino a metà: a sinistra a linea, a destra il render, cursore a scorrimento al centro, due parole.",
+   "elements": [
+    {
+     "what": "«rovescio»",
+     "where": "sopra la metà sinistra",
+     "size": "96 px, inchiostro spento"
+    },
+    {
+     "what": "«dritto»",
+     "where": "sopra la metà destra",
+     "size": "96 px, Verde Pino"
+    }
+   ],
+   "motion": {
+    "in": "transition:rack-focus-dissolve",
+    "curve": "easeInOutCubic",
+    "dur_f": 14,
+    "overshoot": "0 %",
+    "during": "il cursore va avanti e indietro sul busto",
+    "camera": "fermo",
+    "out": "transition:polyghost-showcase-pullback-swoop-title"
+   },
+   "onscreen_text": "rovescio · dritto",
+   "sound": [
+    "swoosh che segue il cursore"
+   ],
+   "notes": "simmetria perfetta attorno all'asse",
+   "frame": "../storyboard/stills/scena-5.png"
+  },
+  {
+   "id": "S06",
+   "start": 29.0,
+   "end": 37.0,
+   "vo": "E lo provo in tre tessuti, senza comprare un metro di stoffa.",
+   "picture": "Tre giacche 3D in fila su piedistalli: Grigio Asfalto, Sabbia, Verde Pino; pillole sotto.",
+   "elements": [
+    {
+     "what": "tre giacche",
+     "where": "centro, simmetriche",
+     "size": "42 % altezza ciascuna"
+    },
+    {
+     "what": "pillole tessuti",
+     "where": "sotto ogni giacca",
+     "size": "30 px"
+    }
+   ],
+   "motion": {
+    "in": "transition:polyghost-showcase-pullback-swoop-title",
+    "curve": "easeOutQuint",
+    "dur_f": 24,
+    "overshoot": "4 %",
+    "during": "il tessuto cambia sul posto",
+    "camera": "pull-out lento",
+    "out": "transition:light-burst-arrival"
+   },
+   "onscreen_text": "Grigio Asfalto · Sabbia · Verde Pino",
+   "sound": [
+    "colpo morbido a ogni cambio"
+   ],
+   "notes": "i tre tessuti sono quelli veri della cartella cromatica",
+   "frame": "../storyboard/stills/scena-6.png"
+  },
+  {
+   "id": "S07",
+   "start": 37.0,
+   "end": 42.0,
+   "vo": "Niente studio. Niente team. Solo un'idea.",
+   "picture": "Testo a pila a sinistra (righe precedenti spente), a destra tre card a cascata: schizzo, render, 3D grigio frontale.",
+   "elements": [
+    {
+     "what": "pila di testo",
+     "where": "sinistra, centro verticale",
+     "size": "92 px"
+    },
+    {
+     "what": "tre card",
+     "where": "destra, in diagonale",
+     "size": "420×320 px ciascuna"
+    }
+   ],
+   "motion": {
+    "in": "transition:word-rise-stagger-deblur",
+    "curve": "easeOutQuint",
+    "dur_f": 14,
+    "overshoot": "0 %",
+    "during": "le righe una dopo l'altra, le precedenti si spengono",
+    "camera": "fermo",
+    "out": "transition:blur-ramp-glue-cut"
+   },
+   "onscreen_text": "Niente studio. Niente team. Solo un'idea.",
+   "sound": [
+    "colpo secco sul flash",
+    "un tic per riga"
+   ],
+   "notes": "una sola parola in accento: idea",
+   "frame": "../storyboard/stills/scena-7.png"
+  },
+  {
+   "id": "S08",
+   "start": 42.0,
+   "end": 46.0,
+   "vo": "Nel video che sta uscendo ti mostro come si fa.",
+   "picture": "Tavolo con la giacca 3D grigia frontale, il tablet, righello e matita. Nessun logo.",
+   "elements": [
+    {
+     "what": "giacca 3D",
+     "where": "centro-destra, frontale verso la camera",
+     "size": "50 % altezza"
+    },
+    {
+     "what": "tablet, righello, matita",
+     "where": "basso a sinistra",
+     "size": "piccoli"
+    }
+   ],
+   "motion": {
+    "in": "transition:blur-ramp-glue-cut",
+    "curve": "easeOutQuint",
+    "dur_f": 18,
+    "overshoot": "0 %",
+    "during": "respiro, camera quasi ferma",
+    "camera": "push-in minimo",
+    "out": "fine"
+   },
+   "onscreen_text": "",
+   "sound": [
+    "la musica si chiude sull'ultima battuta"
+   ],
+   "notes": "chiusura vuota: niente logo, niente handle",
+   "frame": "../storyboard/stills/scena-8.png"
+  }
+ ]
+}

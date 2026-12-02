@@ -2,7 +2,8 @@
 
 **Idea:** il Short è già "il rovescio del capo" (significato n.1 del nome Inverso): il disegno tecnico è il *rovescio* (come è fatto), il render è il *dritto* (come appare). Il design lo dice senza spiegarlo.
 
-## Palette (solo queste)
+## Palette (solo queste, nient'altro)
+Sfondi, HDRI, luci, vetri e testi usano **solo** questi colori (l'HDRI è tinto sabbia, nessun bianco puro: la carta è gesso). Fanno eccezione gli elementi che non si possono ricolorare: le icone vere del dock e le tinte della pelle del figurino.
 | Token | Hex | Uso |
 |---|---|---|
 | gesso | `#EFE9DD` | fondo principale, flash, testi su scuro |
