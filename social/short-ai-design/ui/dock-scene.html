@@ -33,7 +33,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--inchiostro
 </div>
 <script>
 /* Dock finto per lo Short. Deterministico: window.render(t) con t in secondi (0-8.2). Nessuna animazione CSS. */
-const TOTAL=8.2, TXT="ricostruisci questa giacca in 3D e falla ruotare";   // TXT = prompt improvvisato, sostituibile
+const TOTAL=8.2, TXT="trasforma questo flat in un render fotorealistico";   // prompt improvvisato: deve descrivere ciò che Claude fa davvero (il render), non il 3D
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, outc=x=>1-Math.pow(1-x,3), inex=x=>x===0?0:Math.pow(2,10*x-10);
 const lerp=(a,b,x)=>a+(b-a)*x, seg=(t,a,b)=>clamp((t-a)/(b-a));
 const A=[ // id, nome, file icona vera (vedi fetch-icons.sh)
