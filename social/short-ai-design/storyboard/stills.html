@@ -1,7 +1,7 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8"><title>Stills</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <style>
-:root{--gesso:#EFE9DD;--inchiostro:#1E1B18;--bosco:#2F3A2E;--ruggine:#8A4B2D;--sabbia:#B9AE98;--sf:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif}
+:root{--gesso:#EFE9DD;--inchiostro:#1E1B18;--bosco:#2F3A2E;--ruggine:#8A4B2D;--acc:#8A4B2D;--sabbia:#B9AE98;--sf:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif}
 *{margin:0;box-sizing:border-box}html,body{width:1920px;height:1080px;overflow:hidden;background:var(--gesso)}
 canvas,iframe{position:absolute;inset:0;width:1920px;height:1080px;border:0}
 /* testo con ombra morbida (non piatto) */
@@ -10,8 +10,8 @@ canvas,iframe{position:absolute;inset:0;width:1920px;height:1080px;border:0}
 .big{text-shadow:0 3px 4px rgba(30,27,24,.16),0 18px 40px rgba(138,75,45,.28)}
 .dim{opacity:.36}
 .impact{font-weight:700;letter-spacing:-0.03em;text-shadow:0 4px 6px rgba(30,27,24,.16),0 26px 56px rgba(30,27,24,.30)}
-.impact.acc{text-shadow:0 4px 6px rgba(138,75,45,.25),0 26px 56px rgba(138,75,45,.38)}
-.acc{color:var(--ruggine)}
+.impact.acc{text-shadow:0 4px 6px color-mix(in srgb,var(--acc) 28%,transparent),0 26px 56px color-mix(in srgb,var(--acc) 40%,transparent)}
+.acc{color:var(--acc)}
 .w{position:absolute;font-size:50px;line-height:1.1}
 .pill{display:inline-flex;align-items:center;gap:14px;padding:12px 26px;border-radius:40px;font:500 30px var(--sf);color:var(--inchiostro);background:rgba(255,255,255,.55);backdrop-filter:blur(16px);border:1.5px solid rgba(255,255,255,.75);box-shadow:0 12px 30px rgba(30,27,24,.18)}
 .dot{width:26px;height:26px;border-radius:50%;border:2px solid rgba(30,27,24,.3)}
@@ -35,7 +35,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 import {makeTablet} from '../ui/tablet.mjs';
-const S=+new URLSearchParams(location.search).get('s'), ov=document.getElementById('ov');
+const _q=new URLSearchParams(location.search); if(_q.get('acc'))document.documentElement.style.setProperty('--acc','#'+_q.get('acc')); const S=+_q.get('s'), ov=document.getElementById('ov');
 const html=h=>{ov.innerHTML=h};
 const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src;});
 async function three(build,{blur=0.5,exposure=1.0,h=null}={}){
@@ -91,7 +91,7 @@ if(S===5){ const [a,b]=await Promise.all([load('../asset/figurino-linea.png'),lo
  <div style="position:absolute;left:${CX}px;top:0;width:${1920-CX}px;height:1080px;overflow:hidden;mix-blend-mode:multiply"><img src="${b.src}" style="position:absolute;${pos(b,B,CX)}"></div>
  <div class="grain"></div>
  <div style="position:absolute;left:${CX-1.5}px;top:0;width:3px;height:100%;background:rgba(255,255,255,.85);box-shadow:0 0 24px rgba(30,27,24,.35)"></div>
- <div style="position:absolute;left:${CX-38}px;top:${520}px;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 12px 30px rgba(30,27,24,.35);color:var(--ruggine);font:700 32px var(--sf);display:flex;align-items:center;justify-content:center">⇆</div>
+ <div style="position:absolute;left:${CX-38}px;top:${520}px;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 12px 30px rgba(30,27,24,.35);color:var(--acc);font:700 32px var(--sf);display:flex;align-items:center;justify-content:center">⇆</div>
  <div class="serif impact dim" style="position:absolute;left:0;width:${CX}px;top:70px;text-align:center;font-size:96px">rovescio</div>
  <div class="serif acc impact" style="position:absolute;left:${CX}px;width:${1920-CX}px;top:70px;text-align:center;font-size:96px">dritto</div>`); setTimeout(()=>window.DONE=true,1200);}
 // 6: tre tessuti in fila, simmetrici
