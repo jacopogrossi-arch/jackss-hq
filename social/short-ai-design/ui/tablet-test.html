@@ -1,0 +1,15 @@
+<!doctype html><html><body style="margin:0;background:#cfcac0">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'; import {makeTablet} from './tablet.mjs';
+const q=new URLSearchParams(location.search), az=+(q.get('az')||0), el=+(q.get('el')||0), col=q.get('c')||'#B5593B';
+const r=new THREE.WebGLRenderer({antialias:true}); r.setSize(800,600); r.toneMapping=THREE.ACESFilmicToneMapping; document.body.appendChild(r.domElement);
+const s=new THREE.Scene(); s.background=new THREE.Color('#cfcac0'); s.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
+const cv=document.createElement('canvas'); cv.width=1280; cv.height=920; const x=cv.getContext('2d'); x.fillStyle='#EFE9DD'; x.fillRect(0,0,1280,920); x.fillStyle='#1E1B18'; x.font='64px Georgia'; x.fillText('schermo di prova',60,120); x.fillStyle='#8A4B2D'; x.fillRect(60,160,400,300);
+const t=new THREE.CanvasTexture(cv); t.colorSpace=THREE.SRGBColorSpace;
+const tab=makeTablet(THREE,{color:col,screenTexture:q.has('ui')?t:null}); s.add(tab);
+const cam=new THREE.PerspectiveCamera(28,800/600,0.01,10), d=0.75, a=az*Math.PI/180, e=el*Math.PI/180;
+cam.position.set(d*Math.sin(a)*Math.cos(e),d*Math.sin(e),d*Math.cos(a)*Math.cos(e)); cam.lookAt(0,0,0);
+const l=new THREE.DirectionalLight('#fff',1.4); l.position.set(0.5,0.8,1); s.add(l);
+r.render(s,cam); window.DONE=true;
+</script></body></html>
