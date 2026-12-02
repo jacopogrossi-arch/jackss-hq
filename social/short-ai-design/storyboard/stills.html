@@ -1,16 +1,14 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8"><title>Stills</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <style>
 :root{--gesso:#EFE9DD;--inchiostro:#1E1B18;--bosco:#2F3A2E;--ruggine:#8A4B2D;--sabbia:#B9AE98}
 *{margin:0;box-sizing:border-box}html,body{width:1920px;height:1080px;overflow:hidden;background:var(--gesso)}
 canvas,iframe{position:absolute;inset:0;width:1920px;height:1080px;border:0}
-.serif{font-family:"Instrument Serif",Georgia,serif;color:var(--inchiostro)}
-.rom{position:relative;display:inline-block;padding:26px 0}
-.rom::before,.rom::after{content:"";position:absolute;left:-6px;right:-6px;height:2px;background:currentColor;opacity:.8}
-.rom::before{top:0}.rom::after{bottom:0}
+.serif{font-family:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;font-weight:600;letter-spacing:-0.025em;color:var(--inchiostro)}
+.rom{display:inline-block}
 .acc{color:var(--ruggine)}
-.w{position:absolute;font-size:96px;line-height:1}
-.pill{display:inline-flex;align-items:center;gap:14px;padding:12px 26px;border:2px solid var(--sabbia);border-radius:40px;font:500 30px "IBM Plex Sans",sans-serif;color:var(--inchiostro);background:rgba(239,233,221,.88)}
+.w{position:absolute;font-size:84px;line-height:1}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:12px 26px;border:2px solid var(--sabbia);border-radius:40px;font:500 30px "SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;color:var(--inchiostro);background:rgba(239,233,221,.88)}
 .dot{width:26px;height:26px;border-radius:50%;border:2px solid rgba(30,27,24,.3)}
 .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(185,174,152,.45) 2px,transparent 2px),linear-gradient(90deg,rgba(185,174,152,.45) 2px,transparent 2px);background-size:60px 60px}
 </style></head><body>
@@ -43,9 +41,9 @@ const jacket=async(sc,scale,tint)=>{const g=await new Promise(r=>new GLTFLoader(
  m.traverse(o=>{if(o.isMesh){o.castShadow=true;if(tint){o.material.color.set(tint).multiplyScalar(2.1);}}});sc.add(m);return m;};
 const tab=async(sc,x,y,z,rx,rz)=>{const t=makeTablet(THREE,{color:'#8A4B2D',screenTexture:await lineTex('../asset/figurino-linea.png')});t.rotation.x=rx;t.rotation.z=rz||0;t.position.set(x,y,z);t.traverse(o=>{if(o.isMesh)o.castShadow=true});sc.add(t);return t;};
 if(S===1){ await three(async({sc,cam})=>{await tab(sc,0.055,0.0031,0.06,-Math.PI/2,0.08);blob(sc,0.5,0.4,0.0006);cam.position.set(0.03,0.40,0.40);cam.lookAt(0.0,0,0.02);});
- html(`<div class="serif" style="position:absolute;left:150px;top:150px;font-size:150px"><span class="rom">Immagina…</span></div>`);}
+ html(`<div class="serif" style="position:absolute;left:150px;top:150px;font-size:128px"><span class="rom">Immagina…</span></div>`);}
 if(S===2){ await three(async({sc,cam})=>{await tab(sc,0,0.09,0,-Math.PI/2+0.35,0);blob(sc,0.5,0.4,0.0006);cam.position.set(0,0.2,0.62);cam.lookAt(0,0.07,0);});
- html(`<div class="serif"><span class="w" style="left:110px;top:150px">il</span><span class="w" style="left:210px;top:260px">tuo</span><span class="w" style="left:120px;top:400px;font-style:italic">disegno</span><span class="w" style="right:140px;top:170px">può</span><span class="w" style="right:90px;top:290px;font-style:italic">diventare</span><span class="w acc" style="right:130px;top:700px;font-size:190px">COSÌ</span></div>`);}
+ html(`<div class="serif"><span class="w" style="left:110px;top:150px">il</span><span class="w" style="left:210px;top:260px">tuo</span><span class="w" style="left:120px;top:400px;">disegno</span><span class="w" style="right:140px;top:170px">può</span><span class="w" style="right:90px;top:290px;">diventare</span><span class="w acc" style="right:130px;top:700px;font-size:150px">COSÌ</span></div>`);}
 if(S===3){ html(`<iframe src="../ui/dock-scene.html?t=2.8"></iframe>`); setTimeout(()=>window.DONE=true,1500);}
 if(S===4){ html(`<iframe src="../ui/dock-scene.html?t=7.45"></iframe>`); setTimeout(()=>window.DONE=true,1500);}
 if(S===5){ const [a,b]=await Promise.all([load('../asset/figurino-linea.png'),load('../asset/figurino-colore-fronte.png')]);
@@ -53,12 +51,12 @@ if(S===5){ const [a,b]=await Promise.all([load('../asset/figurino-linea.png'),lo
  html(`<div class="grid"></div><img src="${a.src}" style="position:absolute;left:${cx-aw/2}px;top:-170px;height:${ih}px">
  <div style="position:absolute;inset:0;clip-path:inset(0 0 0 ${W*p}px)"><div style="position:absolute;inset:0;background:var(--gesso)"></div><div class="grid"></div><img src="${b.src}" style="position:absolute;left:${cx-bw/2}px;top:-170px;height:${ih}px"></div>
  <div style="position:absolute;left:${W*p-1}px;top:0;width:3px;height:100%;background:var(--ruggine)"></div>
- <div style="position:absolute;left:${W*p-34}px;top:${H/2-34}px;width:68px;height:68px;border-radius:50%;background:var(--ruggine);color:var(--gesso);font:700 30px 'IBM Plex Sans';display:flex;align-items:center;justify-content:center">⇆</div>
- <div class="serif" style="position:absolute;left:130px;top:80px;font-size:64px;font-style:italic"><span class="rom" style="padding:18px 0">rovescio</span></div>
- <div class="serif" style="position:absolute;right:130px;top:80px;font-size:64px;font-style:italic"><span class="rom" style="padding:18px 0">dritto</span></div>`); setTimeout(()=>window.DONE=true,900);}
+ <div style="position:absolute;left:${W*p-34}px;top:${H/2-34}px;width:68px;height:68px;border-radius:50%;background:var(--ruggine);color:var(--gesso);font:700 30px 'Inter',-apple-system,sans-serif;display:flex;align-items:center;justify-content:center">⇆</div>
+ <div class="serif" style="position:absolute;left:130px;top:80px;font-size:54px;font-weight:500"><span class="rom">rovescio</span></div>
+ <div class="serif" style="position:absolute;right:130px;top:80px;font-size:54px;font-weight:500"><span class="rom">dritto</span></div>`); setTimeout(()=>window.DONE=true,900);}
 if(S===6){ await three(async({sc,cam})=>{const ped=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.62,0.04,64),new THREE.MeshStandardMaterial({color:'#2F3A2E',roughness:0.8}));ped.position.y=0.02;ped.receiveShadow=true;ped.castShadow=true;sc.add(ped);sc.fog.near=3.2;sc.fog.far=7;await jacket(sc,0.95,'#E6D7C7');cam.position.set(0.15,0.95,2.4);cam.lookAt(0,0.48,0);});
  const sw=(c,n)=>`<span class="pill"><span class="dot" style="background:${c}"></span>${n}</span>`;
  html(`<div style="position:absolute;left:0;right:0;bottom:70px;display:flex;justify-content:center;gap:28px">${sw('#848789','Grigio Asfalto')}${sw('#E6D7C7','Sabbia')}${sw('#2C4A32','Verde Pino')}</div>`);}
-if(S===7){ html(`<div class="grid" style="opacity:.8"></div><div class="serif" style="position:absolute;left:0;right:0;top:250px;text-align:center;font-size:150px;line-height:1.25"><div><span class="rom" style="padding:22px 0">Niente studio.</span></div><div>Niente team.</div><div>Solo un'<span class="acc" style="font-style:italic">idea</span>.</div></div>`); setTimeout(()=>window.DONE=true,900);}
+if(S===7){ html(`<div class="grid" style="opacity:.8"></div><div class="serif" style="position:absolute;left:0;right:0;top:250px;text-align:center;font-size:118px;line-height:1.2"><div><span class="rom">Niente studio.</span></div><div>Niente team.</div><div>Solo un'<span class="acc">idea</span>.</div></div>`); setTimeout(()=>window.DONE=true,900);}
 if(S===8){ await three(async({sc,cam})=>{await tab(sc,-0.28,0.0031,0.05,-Math.PI/2,0.25);blob(sc,0.5,0.4,0.0006);const m=await jacket(sc,0.5,'#E6D7C7');m.position.x+=0.28;cam.position.set(0.05,0.62,1.55);cam.lookAt(0.0,0.2,0);}); }
 </script></body></html>

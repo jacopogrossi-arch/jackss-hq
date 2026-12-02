@@ -12,15 +12,15 @@
 | sabbia | `#B9AE98` | griglia da cartamodello, linee sottili, pillole |
 
 ## Tipografia
-Instrument Serif (parole grandi a schermo, etichette «dritto/rovescio») · IBM Plex Sans (card e tooltip) · IBM Plex Mono (terminale).
+**SF Pro** come font principale (testi grandi Semibold con spaziatura stretta, card, pillole, etichette «dritto/rovescio»). IBM Plex Mono solo nel terminale. Sul Mac di Jacopo si usa il carattere di sistema (`-apple-system`); nei render di anteprima su Linux Inter fa da sostituto.
 
 ## Componenti che richiamano il brand
-1. **La I romana del logo:** due linee sottili staccate, sopra e sotto, a inquadrare ogni parola o gruppo di testi (al posto di riquadri e sottolineature).
-2. **Dritto / rovescio:** etichette piccole in Instrument Serif ai due lati dello split CAD | render; la giacca 3D mostra anche il retro mentre ruota.
+1. **Niente barre o sottolineature sulle parole** (tolte il 02/12/2026): il testo sta da solo, la gerarchia la fanno dimensione e peso.
+2. **Dritto / rovescio:** etichette piccole in SF Pro Medium ai due lati dello split CAD | render; la giacca 3D mostra anche il retro mentre ruota.
 3. **Griglia da cartamodello:** linee sabbia sottilissime sul fondo gesso, che scorrono lente.
 4. **Un capo per volta:** una sola cosa in scena alla volta (una parola, una pillola, un oggetto), mai pannelli affollati.
 5. **Tessuti come campioni:** le tre pillole dei tessuti hanno un cerchio colore preso dalla cartella cromatica.
-6. **Chiusura vuota:** niente logo né handle; resta solo la I romana sottile come firma silenziosa, se serve.
+6. **Chiusura vuota:** niente logo né handle; nessuna firma.
 
 ## Movimento (dal reference)
 easeInExpo per i dive (~0,6 s), SETTLE per gli assestamenti (overshoot 3–8% sugli oggetti), flash gesso sui cambi di mondo, mai due movimenti insieme.

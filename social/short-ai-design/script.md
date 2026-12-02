@@ -20,6 +20,6 @@
 - **Cose da non dire:** «il mio brand», «in 5 minuti una giacca», «Claude fa il 3D», «la giacca è stata fatta/cucita» (è un render, non un capo reale).
 
 ## Due direzioni visive (a confronto)
-**A, «Atelier caldo»:** tavolo di legno scuro, luce di lampada, carta e matita, accenti ruggine e sabbia, Instrument Serif per i testi. Tagli morbidi, sbuffi di polvere nel flash.
-**B, «Studio tecnico»:** fondo gesso con griglia sottile da cartamodello, linee d'ingegneria, IBM Plex per i testi, tagli netti, UI pulita. Il flash è un fotogramma di carta bianca.
+**A, «Atelier caldo»:** tavolo di legno scuro, luce di lampada, carta e matita, accenti ruggine e sabbia, SF Pro per i testi. Tagli morbidi, sbuffi di polvere nel flash.
+**B, «Studio tecnico»:** fondo gesso con griglia sottile da cartamodello, linee d'ingegneria, SF Pro per i testi, tagli netti, UI pulita. Il flash è un fotogramma di carta bianca.
 Consiglio **B** per il contrasto con il dock e il terminale (che sono già "tecnici") e perché la giacca grigia risalta meglio su gesso. A è più caldo ma rischia di confondersi con gli Short dell'atelier già usciti.
