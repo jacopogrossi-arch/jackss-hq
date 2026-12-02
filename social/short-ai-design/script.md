@@ -1,4 +1,5 @@
-# Copione: Short «L'AI nel design» (16:9, ~46 s)
+# Copione: Short «L'AI nel design» (16:9)
+> **Aggiornato il 02/12/2026: durata ~28 s, non 46.** Ritmo come i due reel di riferimento (un taglio ogni 2-4 s, nessuna pausa lunga, tagli sui battiti a 128 bpm). I tempi veri sono in `edit/storyboard.json`; la tabella sotto è la versione lunga, da tenere solo per il contenuto delle scene.
 *Prima persona, parlato semplice. Le parole a schermo escono una alla volta (blur-rise). Ogni riga di voce è un take ElevenLabs separato, con 0,45 s di pausa.*
 
 | # | Tempo | Mondo | Immagine e camera | Voce | Testo a schermo |
