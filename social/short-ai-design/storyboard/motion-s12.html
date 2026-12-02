@@ -13,7 +13,8 @@ canvas{position:absolute;inset:0;width:1920px;height:1080px}
  <div id="t1" class="t acc" style="left:130px;top:150px;font-size:168px;transform-origin:left center">Immagina…</div>
  <div id="tl" class="t" style="left:90px;top:330px;font-size:112px;transform-origin:left center"><span class="w" id="w1">il tuo</span><br><span class="w" id="w2">disegno</span></div>
  <div id="tr" class="t" style="right:80px;top:330px;font-size:112px;text-align:right;transform-origin:right center"><span class="w" id="w3">può</span><br><span class="w" id="w4">diventare</span></div>
- <div id="tc" class="t acc" style="right:90px;top:640px;font-size:250px;transform-origin:right center"><span class="w" id="w5">COSÌ</span></div>
+ <div id="fl" style="position:absolute;inset:0;background:#EFE9DD;opacity:0"></div>
+ <div id="tc" class="t acc" style="right:70px;top:670px;font-size:220px;transform-origin:right center"><span class="w" id="w5">COSÌ</span></div>
 </div>
 <script type="module">
 import * as THREE from 'three';
@@ -34,6 +35,15 @@ const sun=new THREE.DirectionalLight('#fff1dc',2.0); sun.position.set(-0.7,1.5,0
 const cam=new THREE.PerspectiveCamera(30,16/9,0.01,30);
 // schermo del tablet: il figurino a linea
 const im=await load('../asset/figurino-linea.png'),cv=document.createElement('canvas');cv.width=920;cv.height=1280;const x=cv.getContext('2d');x.fillStyle='#F6F1E6';x.fillRect(0,0,920,1280);const hh=1230,ww=im.width*hh/im.height;x.drawImage(im,(920-ww)/2,25,ww,hh);
+const imR=await load('../asset/giacca-fronte.png');
+let lastW=-1;
+function drawScreen(w){ // w 0..1: da disegno a render, con linea di scansione
+ if(w===lastW)return;lastW=w;
+ x.globalCompositeOperation='source-over';x.fillStyle='#F6F1E6';x.fillRect(0,0,920,1280);x.drawImage(im,(920-ww)/2,25,ww,hh);
+ if(w>0){const y=w*1450-90;x.save();x.beginPath();x.rect(0,0,920,Math.max(0,y));x.clip();
+  const g=x.createLinearGradient(0,0,0,1280);g.addColorStop(0,'#929496');g.addColorStop(1,'#7b7d7f');x.fillStyle=g;x.fillRect(0,0,920,1280);x.drawImage(imR,0,180,920,920);x.restore();
+  const b=x.createLinearGradient(0,y-70,0,y+10);b.addColorStop(0,'rgba(239,233,221,0)');b.addColorStop(.85,'rgba(239,233,221,.9)');b.addColorStop(1,'rgba(44,74,50,.0)');x.fillStyle=b;x.fillRect(0,y-70,920,80);}
+ tex.needsUpdate=true;}
 const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
 const tab=makeTablet(THREE,{color:'#8A4B2D',w:0.178,h:0.248,screenTexture:tex}); tab.traverse(o=>{if(o.isMesh)o.castShadow=true}); sc.add(tab);
 const st=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.16,0.008),new THREE.MeshStandardMaterial({color:'#2b2724',roughness:0.6})); st.position.set(0,0.072,-0.075); st.rotation.x=0.42; st.castShadow=true; sc.add(st);
@@ -55,11 +65,18 @@ function setT(t){
  const c=eio(clamp((t-2.3)/2.2));
  const push=lerp(0,0.035,clamp(t/2.3));
  cam.position.lerpVectors(A.p.clone().add(new THREE.Vector3(-0.03*push/0.035,0,-push)),Bv.p,c);
- const look=new THREE.Vector3().lerpVectors(A.l,Bv.l,c); cam.up.lerpVectors(A.u,Bv.u,c).normalize(); cam.lookAt(look);
+ if(t>4.2){const d=eio(clamp((t-4.2)/1.56));cam.position.y-=0.05*d;}
+ const look=new THREE.Vector3().lerpVectors(A.l,Bv.l,c); cam.up.lerpVectors(A.u,Bv.u,c).normalize();
+ if(t>3.0){const rl=Math.sin((t-3.0)*1.5)*0.035*clamp((t-3.0)/0.6);cam.up.x+=rl;cam.up.normalize();}
+ cam.lookAt(look);
  // il tablet si stende sul tavolo mentre la camera sale
  const u=eio(clamp((t-2.25)/1.4));
  tab.rotation.set(lerp(-0.32,-Math.PI/2,u),0,0); tab.position.set(0,lerp(0.128,0.0031,u),lerp(-0.02,0,u)); st.visible=u<0.15;
  const pr=1-eio(clamp((t-2.5)/0.5)); props.scale.setScalar(Math.max(pr,0.0001)); props.visible=pr>0.01;
+ // COSÌ: il disegno diventa render
+ const wp=clamp((t-4.80)/0.5);drawScreen(wp<=0?0:eio(wp));
+ const pop=t>4.8?Math.sin(clamp((t-4.8)/0.5)*Math.PI)*0.07:0;tab.scale.setScalar(1+pop);
+ $('fl').style.opacity=t>4.8?Math.max(0,0.45*(1-(t-4.8)/0.22)):0;
  r.render(sc,cam);
  // testi
  const p=(t<2.45)?Math.min(1,(t-0.12)/0.5):1-clamp((t-2.45)/0.3);
