@@ -1,4 +1,4 @@
-# Audio: voce, musica, SFX (animatic v5, 02/12/2026, 29,3 s)
+# Audio: voce, musica, SFX (v2, 02/12/2026, 29,28 s)
 *Ritmo dei reel di riferimento: voci una dopo l'altra, tagli sui battiti a 128 bpm.*
 
 ## Voce: clone «Jacopo Prova» (ElevenLabs, `eleven_v4`, voice_id `0CeJTHP08UsLHht7KIni`)
@@ -15,9 +15,9 @@
 | S07 | 22,17 s | 3,6 s | Niente studio. Niente team. Solo un'idea. |
 | S08 | 26,00 s | 2,7 s | Nel video che sta uscendo, ti mostro come si fa. |
 
-## Musica (Epidemic Sound): «Hotel Lalo», scelta da Jacopo il 02/12
-**«Hotel Lalo»**, Harry Edvino, **125 bpm**, dark jazz, misteriosa, senza voce, id `a6d57ec3-cb02-405d-af2a-14931d1555aa`. Livello costante (nessun silenzio o attacco), quindi i tagli stanno sulla griglia dei battiti (0,48 s) e «così» cade sul battito 10 (4,80 s).
-Scartate: «Reaching Out», «The Plan». Provata e non scelta: «Casual Chic» (115 bpm, l'ultimo video). Alternativa: «Late Night Friends» (90 bpm).
+## Musica (Epidemic Sound): «From East to West», scelta il 02/12 (v2)
+**«From East to West»**, El Flaco Collective (Andreas Unge), **125 bpm**, afro-funk energico, senza voce, id `081d72c1-f469-4b52-85ab-b07c7b53a3a0`. Nel video parte da 9,035 s del brano: intro quieta per 2,5 battute, poi l'attacco forte (battuta 8) cade su «COSÌ» a 4,80 s. Griglia dei tagli invariata (0,48 s a battito). Livello musica 0,5 con sidechain sotto la voce.
+Sostituisce «Hotel Lalo» (Harry Edvino, dark jazz, id `a6d57ec3-cb02-405d-af2a-14931d1555aa`), usata nella v1. Candidate non scelte: «Konton» (jazz-funk liscio, 125 bpm), «Art Heist» (bebop, 125 bpm). Scelta fatta sui dati del brano, non ascoltata: da confermare a orecchio.
 
 ## SFX (Epidemic Sound)
 | Suono | id | Dove |
@@ -32,5 +32,7 @@ Scartate: «Reaching Out», «The Plan». Provata e non scelta: «Casual Chic» 
 
 **Tempi degli effetti:** ricalcolati sulla griglia a 128 bpm (vedi `mix2.py` nel lavoro locale). **Limite:** il connettore Epidemic non permette il download dei file (permesso negato), quindi nell'animatic ci sono le anteprime a bassa qualità. Per il montaggio finale vanno scaricati dal tuo account Epidemic con questi id.
 
+**Swipe (v2):** quattro swipe con motion blur ai tagli 13,93 · 17,77 · 22,10 · 25,93 s. Su ognuno una whoosh larga 0,38 s prima del taglio (vol .85) e un tic leggero 0,10 s dopo. Le vecchie whoosh dopo i 13 s sono state tolte.
+
 ## Mix
-Voci normalizzate a -16 LUFS ciascuna, musica sotto la voce con sidechain, limitatore. Master: **-14,1 LUFS, picco -1,5 dBTP**, 29,3 s.
+Voci normalizzate a -16 LUFS ciascuna, musica sotto la voce con sidechain, limitatore. Master: **-14,0 LUFS, picco -1,5 dBTP**, 29,28 s (v2: `mix_v7_14.wav`, locale in `videos/short-ai-design/audio/`).
