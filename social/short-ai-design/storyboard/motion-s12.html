@@ -69,6 +69,7 @@ function setT(t){
  const base=A.p.clone().add(new THREE.Vector3(lerp(0.20,0,dl),lerp(-0.02,0,dl),lerp(0.18,-0.035,dl)));
  cam.position.lerpVectors(base,Bv.p,c);
  if(t>4.2){const d=eio(clamp((t-4.2)/1.56));cam.position.y-=0.05*d;}
+ if(t>5.3){cam.position.y=lerp(cam.position.y,0.17,eio(clamp((t-5.3)/0.46)));} // tuffo nello schermo del tablet
  const look=new THREE.Vector3().lerpVectors(A.l,Bv.l,c); cam.up.lerpVectors(A.u,Bv.u,c).normalize();
  if(t>3.0){const rl=Math.sin((t-3.0)*1.5)*0.035*clamp((t-3.0)/0.6);cam.up.x+=rl;cam.up.normalize();}
  cam.lookAt(look);
@@ -92,6 +93,7 @@ function setT(t){
  $('tl').style.transform='perspective(1500px) rotateY(10deg)'; $('tr').style.transform='perspective(1500px) rotateY(-10deg)'; $('tc').style.transform='perspective(1500px) rotateY(-10deg)';
  word($('w1'),3.08,t); word($('w2'),3.52,t); word($('w3'),4.08,t); word($('w4'),4.28,t);
  word($('w5'),4.80,t,{rise:0,dur:0.5,over:true});
+ if(t>5.3){const fd=1-eio(clamp((t-5.3)/0.3));['tl','tr','tc'].forEach(id=>$(id).style.opacity=fd);if(t>5.5)$('fl').style.opacity=clamp((t-5.5)/0.26);}
 }
 window.setT=setT; window.DONE=true;
 </script></body></html>

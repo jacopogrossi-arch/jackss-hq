@@ -109,7 +109,7 @@ function render(t){ stage.style.transform='';stage.style.transformOrigin='0 0'; 
   let tx=960-fx*zs, ty=640-fy*zs; tx=clamp(tx,1920*(1-zs),0); ty=clamp(ty,1080*(1-zs),0);
   stage.style.transform=`translate(${tx}px,${ty}px) scale(${zs})`;}
  // flash gesso 5.15-5.6
- document.getElementById('flash').style.opacity= t<5.15?0: t<5.3? seg(t,5.15,5.3): 1-ease(seg(t,5.35,5.9));
+ document.getElementById('flash').style.opacity= t<0.35?(1-t/0.35): t<5.15?0: t<5.3? seg(t,5.15,5.3): 1-ease(seg(t,5.35,5.9));
  // terminale 5.3 in poi
  document.getElementById('menubar').style.opacity=t<5.3?1:0; document.getElementById('wall').style.opacity=t<5.3?.22:0;
  const term=document.getElementById('term'); term.style.opacity=t>=5.3?1:0; if(t>=5.3)stage.style.filter='';
