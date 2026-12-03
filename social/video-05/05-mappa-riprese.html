@@ -86,7 +86,7 @@ section>h2{font-size:1.9rem;margin-bottom:12px}
     <li><b>1 progetto</b>Roue Libre, il quasi-bomber</li>
     <li><b>3 strumenti</b>Claude, ChatGPT, Procreate</li>
     <li><b>1 prova</b>lo stesso render con e senza contesto</li>
-    <li><b>~10 min</b>durata da puntare, 8 blocchi</li>
+    <li><b>~10 min</b>durata da puntare, 9 blocchi</li>
   </ul>
 
   <section>
@@ -155,16 +155,20 @@ const B=[
   w:"Timelapse dell'iPad: schizzo sopra il figurino a opacità bassa, Distorsione, ricalco. Poi registrazione di ChatGPT che colora.",
   s:"Qui l'AI non disegna. Colora il disegno che hai fatto tu, e le linee non le tocca.",
   p:["Figurino base sotto, schizzo sopra: Trasforma → Distorsione finché spalle e vita combaciano","Il prompt: è solo una colorazione, le linee sono intoccabili","Colori piatti e opachi, un filo di aerografo solo accanto alle pieghe","Il lucido è il segnale che l'ha fatto un'AI: non lo accetti","Se il primo giro sbaglia, tienilo nel video e rifai dal ricalco"]},
- {t:"Prima e dopo",d:"8:00",ch:["scr"],wow:true,h:"La prova: con e senza contesto",
+ {t:"Il capo posato",d:"7:15",ch:["scr"],h:"Passo 5 · Il capo come in una foto di Vinted",
+  w:"Registrazione di ChatGPT: alleghi il render a colori e il flat, esce il bomber posato su cemento. Poi la foto a tutto schermo.",
+  s:"Il disegno racconta l'idea. Per capire se il capo funziona devi vederlo come lo vedrebbe un cliente: posato, con luce vera.",
+  p:["Stile foto di Vinted: capo steso su un fondo di cemento, luce morbida, vista dall'alto, niente modella","Alleghi il render colorato e il flat come riferimento di forma, per non farle inventare i dettagli","Controlli i dettagli: tasconi obliqui, collo montante con pattina, coulisse in vita, il motivo asfalto-sale","Dillo chiaro in camera: è un'immagine generata, il capo non esiste ancora"]},
+ {t:"Prima e dopo",d:"8:15",ch:["scr"],wow:true,h:"La prova: con e senza contesto",
   w:"Schermo diviso. Stesso prompt, due volte in ChatGPT: a sinistra senza allegati, a destra con concept, moodboard e cartelle.",
   s:"Stesso prompt, stessa AI. Cambia una cosa sola: quello che le hai dato prima.",
   p:["Un solo schizzo veloce, trenta secondi in tutto, niente ripetizioni","Il prompt resta identico, cambiano solo gli allegati","Tieni pronti i due risultati di riserva se ChatGPT impiega troppo","Lascia i due render in silenzio per due secondi prima di commentare"]},
- {t:"Chiusura",d:"9:15",ch:["scr","cam"],h:"Il metodo, non il trucco",
+ {t:"Chiusura",d:"9:30",ch:["scr","cam"],h:"Il metodo, non il trucco",
   w:"L'outfit finale fronte e retro, poi tu in camera.",
   s:"L'AI amplifica il lavoro che hai già fatto. Se prima non hai fatto il concept, amplifica il vuoto.",
   p:["Domanda: che differenza vedi tra i due render?","I prompt in descrizione","Prossimo video: lo stesso metodo sul primo capo di Inverso, con il 3D per vedere il fit"]}
 ];
-const K=["Lo schizzo a mano del bomber, fotografato bene o su iPad","Il figurino base aperto in Procreate","Il concept di Roue Libre pronto da incollare in Claude","Tavole moodboard tecnica ed evocativa, cartella cromatica, cartella materiali","Il prompt di render e il prompt prima/dopo, identico per le due prove","Il render finale e i due risultati di riserva, per ChatGPT lento o rotto","Registrazione schermo attiva per Claude e ChatGPT","Cavalletto e luce di finestra per i blocchi in camera"];
+const K=["Lo schizzo a mano del bomber, fotografato bene o su iPad","Il figurino base aperto in Procreate","Il concept di Roue Libre pronto da incollare in Claude","Tavole moodboard tecnica ed evocativa, cartella cromatica, cartella materiali","Il prompt di render e il prompt prima/dopo, identico per le due prove","Il prompt della foto stile Vinted (capo posato su cemento), con render colorato e flat da allegare","Il render finale e i due risultati di riserva, per ChatGPT lento o rotto","Registrazione schermo attiva per Claude e ChatGPT","Cavalletto e luce di finestra per i blocchi in camera"];
 const L={cam:"camera",scr:"schermo",hand:"iPad / carta"};
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 document.getElementById("line").innerHTML=B.map((b,i)=>`<li class="${b.wow?"wow":""}"><a href="#b${i}"><div class="n">${String(i).padStart(2,"0")}</div><div class="t">${b.t}</div><div class="d">${b.d}</div></a></li>`).join("");
