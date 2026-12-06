@@ -8,6 +8,7 @@
 - `reel-corsica/`, `reel-zanzibar/`, `reel-zanzibar-2/` — reel di viaggio per amici e famiglia
 - `compleanno-papa/` — quadretto di compleanno
 - `stampa/` — versione da stampare della Mandal-Art
+- `muay-thai/` — analisi tecniche dell'allenamento (solo locale, fuori da git)
 
 **Colore dei reel travel "The Jacopo Grossi"** (dal 21/11/2026)
 - Tre look a disposizione: `pellicola-oro` (youtube-edit, caldo e dreamy), `look-jacopo` (il suo colore Mimo) e la skill **`color-grade`** (`.claude/skills/color-grade/`), che copia il look di un film o di foto di riferimento. Ha 20 look pronti, i fotogrammi da TMDB, l'export .cube e il video senza sfarfallio.
