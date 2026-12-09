@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutina 3D — vista del cartamodello montato</title>
+<meta name="claude:search" content="Vista 3D interattiva di un cartamodello per tutina, montato su un corpo con le misure dichiarate. Si ruota con il dito o il mouse, si accendono e spengono davanti, dietro, corpo, pince e cuciture. Serve a controllare a occhio come cade il cartamodello. Altri nomi: anteprima 3D di cartamodello, prova su manichino virtuale.">
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;font-family:-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0}
+.bar{position:fixed;left:0;right:0;display:flex;flex-wrap:wrap;gap:6px;padding:8px;justify-content:center;z-index:2}
+.top{top:0}.bot{bottom:0}
+button,label{font:inherit;font-size:14px;background:#fff;border:1px solid #c5ccd3;border-radius:10px;padding:8px 12px;color:#1c2630;user-select:none}
+button:active{background:#dde3ea}
+label{display:flex;align-items:center;gap:6px}
+#note{position:fixed;left:8px;right:8px;top:54px;text-align:center;font-size:12px;color:#55616d;z-index:1;pointer-events:none}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="bar top">
+ <button data-v="front">Davanti</button><button data-v="back">Dietro</button><button data-v="side">Lato</button><button data-v="three">3/4</button>
+</div>
+<div id="note">Trascina per ruotare · pizzica per ingrandire · il corpo è un manichino semplice con le tue misure</div>
+<div class="bar bot">
+ <label><input type="checkbox" id="cF" checked>Davanti</label>
+ <label><input type="checkbox" id="cB" checked>Dietro</label>
+ <label><input type="checkbox" id="cBody" checked>Corpo</label>
+ <label><input type="checkbox" id="cLines" checked>Cuciture e pince</label>
+ <label><input type="checkbox" id="cWire">Rete</label>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const D = __DATA__;
+const cv = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xeef1f4);
+const cam = new THREE.PerspectiveCamera(35, 1, 1, 1000); cam.position.set(0, 0, 230);
+const ctl = new OrbitControls(cam, cv); ctl.target.set(0, -8, 0); ctl.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a96a3, 1.0));
+const dl = new THREE.DirectionalLight(0xffffff, 1.1); dl.position.set(60, 90, 120); scene.add(dl);
+const dl2 = new THREE.DirectionalLight(0xffffff, .5); dl2.position.set(-80, 20, -100); scene.add(dl2);
+function geo(p, mirror){
+  const v = Float32Array.from(p.v); if (mirror) for (let i = 0; i < v.length; i += 3) v[i] = -v[i];
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(v, 3));
+  let f = Uint32Array.from(p.f); if (mirror) for (let i = 0; i < f.length; i += 3){ const t = f[i+1]; f[i+1] = f[i+2]; f[i+2] = t; }
+  g.setIndex(new THREE.BufferAttribute(f, 1)); g.computeVertexNormals(); return g;
+}
+const groups = {front: new THREE.Group(), back: new THREE.Group(), body: new THREE.Group(), lines: new THREE.Group()};
+Object.values(groups).forEach(g => scene.add(g));
+const mats = [];
+function addMesh(grp, p, color, opts = {}){
+  for (const m of [false, true]){
+    const mat = new THREE.MeshStandardMaterial(Object.assign({color, roughness: .6, metalness: .05, side: THREE.DoubleSide}, opts));
+    mats.push(mat); grp.add(new THREE.Mesh(geo(p, m), mat));
+  }
+}
+addMesh(groups.front, D.pieces.front, 0x7fa3c0);
+addMesh(groups.back, D.pieces.back, 0xb5c3d1);
+D.body.forEach(b => addMesh(groups.body, b, 0xd9b9a2, {transparent: true, opacity: .55, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2}));
+function addLine(pts, color, mirror){
+  const arr = []; pts.forEach(p => arr.push(mirror ? -p[0] : p[0], p[1], p[2]));
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
+  groups.lines.add(new THREE.Line(g, new THREE.LineBasicMaterial({color})));
+}
+for (const m of [false, true]){
+  addLine(D.lines.front, 0x1b3a57, m); addLine(D.lines.back, 0x6b4a2a, m);
+  D.lines.front_darts.forEach(d => addLine(d, 0xd0302b, m)); D.lines.back_darts.forEach(d => addLine(d, 0xd0302b, m));
+}
+const $ = id => document.getElementById(id);
+const bind = (id, fn) => $(id).addEventListener('change', e => fn(e.target.checked));
+bind('cF', v => groups.front.visible = v); bind('cB', v => groups.back.visible = v);
+bind('cBody', v => groups.body.visible = v); bind('cLines', v => groups.lines.visible = v);
+bind('cWire', v => mats.forEach(m => m.wireframe = v));
+const views = {front: [0, 0, 230], back: [0, 0, -230], side: [230, 0, 0], three: [150, 40, 170]};
+document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const p = views[b.dataset.v]; cam.position.set(p[0], p[1], p[2]); ctl.update(); });
+function resize(){ renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth/innerHeight; cam.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+(function loop(){ requestAnimationFrame(loop); ctl.update(); renderer.render(scene, cam); })();
+</script></body></html>
