@@ -40,6 +40,7 @@ def render(yaw_deg, fname, W=620, H=1000):
             for u in np.linspace(0, 1, 6):
                 X = int(px[i]*(1-u)+px[i+1]*u); Y = int(py[i]*(1-u)+py[i+1]*u); Z = z[i]*(1-u)+z[i+1]*u
                 if 0 <= X < W and 0 <= Y < H and Z >= zb[Y, X]-2.0: cv2.circle(img, (X, Y), 1, col, -1)
+    draw(V.out["lines"]["zip"], False, (0, 160, 224))
     for m in (False, True):
         draw(V.out["lines"]["front"], m, (87, 58, 27)); draw(V.out["lines"]["back"], m, (42, 74, 107))
         for d in V.out["lines"]["front_darts"] + V.out["lines"]["back_darts"]: draw(d, m, (43, 48, 208))

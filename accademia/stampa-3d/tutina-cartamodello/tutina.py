@@ -54,12 +54,12 @@ def build(name, W, top_pts, y_top, leg, crotch_rise, ctrl_y, dart_up):
     return parts
 
 # ---------------- davanti
-FT = [(0, Y_APEX+4), (2.5, Y_APEX+6), (6, Y_APEX+7.7), (X_APEX, Y_APEX+8.5), (15, Y_APEX+8), (21, Y_APEX+6.8)]
+FT = [(0, Y_APEX+3.2), (2.2, Y_APEX+5.6), (5, Y_APEX+7.6), (X_APEX, Y_APEX+8.4), (15, Y_APEX+7.9), (21, Y_APEX+6.6)]   # scollo a cuore
 YT_F = Y_APEX + 6.0
 Fp = build("DAVANTI", F, FT, YT_F, LEG_F, 7, Y_CR + .5, True)
 # ---------------- dietro
-BT = [(0, Y_APEX+3), (6, Y_APEX+3.8), (13, Y_APEX+3.4), (19, Y_APEX+2.8)]
-YT_B = Y_APEX + 2.5
+BT = [(0, Y_APEX+1.2), (4, Y_APEX+1.9), (10, Y_APEX+2.8), (16, Y_APEX+3.3)]   # scollo dietro leggero: piu' basso al centro (cerniera)
+YT_B = Y_APEX + 3.2
 Bp = build("DIETRO", B, BT, YT_B, LEG_B, 9, Y_CR - 1.0, False)
 
 def outline(P, y_top, dart=None):
@@ -68,7 +68,7 @@ def outline(P, y_top, dart=None):
         (s1, s2, tip) = dart; i1 = np.argmin(abs(side_pts[:, 1]-s1)); i2 = np.argmin(abs(side_pts[:, 1]-s2))
         sd = np.vstack([side_pts[:i1+1], tip, side_pts[i2:]])
     else: sd = side_pts
-    return np.vstack([P["top"], sd[1:], P["hem"][1:], P["inseam"][1:], P["crotch"][::-1][1:], [[0, y_top]]])
+    return np.vstack([P["top"], sd[1:], P["hem"][1:], P["inseam"][1:], P["crotch"][::-1][1:], [P["top"][0]]])
 ym = Y_APEX - 5; xm = float(Fp["fx"](ym)); ax_v = np.array([X_APEX-xm, Y_APEX-ym]); ax_v /= np.linalg.norm(ax_v)
 tip = np.array([X_APEX, Y_APEX]) - 2.5*ax_v
 dartF = (ym+1.5, ym-1.5, tip)
@@ -92,7 +92,7 @@ Path("controlli.txt").write_text("\n".join(rep), encoding="utf-8"); print("\n".j
 
 # ---------------- DXF (R12, cm, livelli per Modaris)
 doc = ezdxf.new("R12"); doc.units = units.CM; msp = doc.modelspace()
-for nm, col in (("CUCITURA", 7), ("PINCE", 1), ("FILO", 3), ("TACCHE", 5), ("TESTO", 2)): doc.layers.add(nm, color=col)
+for nm, col in (("CUCITURA", 7), ("PINCE", 1), ("FILO", 3), ("TACCHE", 5), ("TESTO", 2), ("CERNIERA", 6)): doc.layers.add(nm, color=col)
 OFF = {"DAVANTI": (0, 0), "DIETRO": (75, 0)}
 def put(pts, layer, name, close=False):
     ox, oy = OFF[name]; msp.add_polyline2d([(float(x+ox), float(y+oy)) for x, y in pts], close=close, dxfattribs={"layer": layer})
@@ -100,6 +100,7 @@ for nm, o, P, darts in (("DAVANTI", Fo, Fp, dF), ("DIETRO", Bo, Bp, dB)):
     put(o, "CUCITURA", nm, close=True)
     for d in darts: put(d, "PINCE", nm)
     put([[12, -38], [12, 10]], "FILO", nm); put([[12, 10], [11.4, 8.5]], "FILO", nm); put([[12, 10], [12.6, 8.5]], "FILO", nm)
+    if nm == "DIETRO": put([[0.3, Bo[0][1]], [0.3, Y_CR+9]], "CERNIERA", nm); msp.add_text("CERNIERA centro dietro", dxfattribs={"layer": "TESTO", "height": .8, "insert": (OFF[nm][0]+1, -5)})
     for y in (0, Y_HIP, Y_CR):                             # tacche sul fianco
         x = float(P["fx"](y)); put([[x, y], [x-.6, y]], "TACCHE", nm)
     ox, oy = OFF[nm]
@@ -108,7 +109,9 @@ doc.saveas("tutina.dxf")
 
 fig, ax = plt.subplots(figsize=(12, 9))
 for nm, o, darts in (("DAVANTI", Fo, dF), ("DIETRO", Bo, dB)):
-    ox, oy = OFF[nm]; ax.plot(o[:, 0]+ox, o[:, 1]+oy, "k", lw=1.4)
+    ox, oy = OFF[nm]
+    if nm == "DIETRO": ax.plot([ox+.3, ox+.3], [Y_CR+9, o[0][1]], color="#e0a000", lw=2.5)
+    ax.plot(o[:, 0]+ox, o[:, 1]+oy, "k", lw=1.4)
     for d in darts: ax.plot(d[:, 0]+ox, d[:, 1]+oy, "r", lw=1)
     ax.plot([ox+12, ox+12], [-42, 8], "g", lw=1); ax.text(ox, -50, nm, fontsize=11)
 for y, t in ((0, "vita"), (Y_HIP, "fianchi"), (Y_CR, "cavallo"), (Y_APEX, "seno"), (Y_HEM, "orlo")): ax.axhline(y, color="#ccc", lw=.6, zorder=0); ax.text(-8, y+.3, t, fontsize=8, color="#888")

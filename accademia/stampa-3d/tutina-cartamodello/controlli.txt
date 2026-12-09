@@ -3,7 +3,7 @@ Giro torace: 82.0 (obiettivo 82)
 Giro vita: 68.0 (obiettivo 68)
 Giro fianchi: 98.0 (obiettivo 98)
 Giro coscia all'inforcatura: 58.0 (obiettivo 58)
-Cucitura fianco: davanti 71.1 cm, dietro 67.3 cm (differenza 3.8)
+Cucitura fianco: davanti 71.1 cm, dietro 68.0 cm (differenza 3.1)
 Curva del cavallo: davanti 8.2 cm, dietro 12.6 cm
 Altezze (dalla vita): capezzolo 19.5, fianchi -20, cavallo -28, orlo -43
 ATTENZIONE: misure con 'stima_' e le pinces sono standard, da provare su tela/manichino.

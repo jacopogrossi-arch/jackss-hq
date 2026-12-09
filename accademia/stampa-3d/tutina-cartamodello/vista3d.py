@@ -11,7 +11,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 
 R_FRONT, R_WAIST, R_HIP = .80, .72, .78
 ratio = PchipInterpolator([T.Y_HIP-10, T.Y_HIP, T.Y_ILI, 0, T.Y_APEX, T.Y_APEX+10][::1], [R_HIP, R_HIP, .75, R_WAIST, R_FRONT, R_FRONT])
-BLEND_H = 8.0; D_LEG = 8.5; LEG_R = .92; OFFS = .3          # cm: spessore del tessuto sopra il corpo
+BLEND_H = 2.5; D_LEG = 8.5; LEG_R = .92; OFFS = .3          # cm: spessore del tessuto sopra il corpo
 
 def ell_table(r, tmax=2*np.pi, n=1500):
     t = np.linspace(0, tmax, n); x = np.cos(t); z = r*np.sin(t)       # semiassi 1 e r (param. t=0: punto di partenza)
@@ -80,12 +80,13 @@ def loft(rings):
         for i in range(n):
             a, b = k*n+i, k*n+(i+1) % n; c, d = (k+1)*n+i, (k+1)*n+(i+1) % n; F += [[a, b, c], [b, d, c]]
     return V, np.array(F)
-ys_t = np.linspace(T.Y_CR-.5, T.Y_APEX+7, 40)
-ys_l = np.linspace(T.Y_CR+1, T.Y_HEM-.3, 14)
+ys_t = np.linspace(T.Y_CR+1.5, T.Y_APEX+6.5, 40)
+ys_l = np.linspace(T.Y_CR+4, T.Y_HEM-.3, 14)
 body = []
 for V, Fc in (loft([ring_torso(y) for y in ys_t]), loft([ring_leg(y, 1) for y in ys_l]), loft([ring_leg(y, -1) for y in ys_l])):
     body.append({"v": np.round(V, 2).ravel().tolist(), "f": Fc.ravel().tolist()})
 out["body"] = body
+out["lines"]["zip"] = np.round(np.array([garment(0.0, y, False) for y in np.linspace(T.Bo[0][1], T.Y_CR+9, 40)]), 2).tolist()
 # specchio sinistro: stessa cosa con X cambiato di segno (fatto nella pagina)
 html = open("vista3d.template.html", encoding="utf-8").read().replace("__DATA__", json.dumps(out, separators=(",", ":")))
 open("vista3d.html", "w", encoding="utf-8").write(html)
