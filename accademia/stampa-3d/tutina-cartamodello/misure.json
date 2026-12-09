@@ -1,0 +1,15 @@
+{
+  "_nota": "Misure date da Jacopo il 09/12/2026 (cm). Le voci 'stima_' NON sono state misurate: valori standard da confermare e correggere.",
+  "petto": 90,
+  "torace": 82,
+  "vita": 68,
+  "fianchi": 98,
+  "cosce": 58,
+  "lunghezza_seno": 26,
+  "larghezza_seno": 19,
+  "stima_vita_attaccatura_spalla_dietro": 40,
+  "stima_altezza_fianchi": 20,
+  "stima_profondita_cavallo_dalla_vita": 27,
+  "stima_lunghezza_gamba_sotto_cavallo": 18,
+  "agio_cm_a_giro": 0
+}
