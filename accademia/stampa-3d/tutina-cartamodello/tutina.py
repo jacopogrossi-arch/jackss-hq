@@ -26,7 +26,7 @@ F = dict(bust=sec(M["petto"], 1), chest=sec(M["torace"], .5), waist=sec(M["vita"
 B = dict(bust=sec(M["petto"], -1), chest=sec(M["torace"], -.5), waist=sec(M["vita"], -.5), hip=sec(M["fianchi"], -.5))
 F["ili"] = sec(M["circonferenza_iliaca"], .5); B["ili"] = sec(M["circonferenza_iliaca"], -.5)
 LEG_F, LEG_B = M["cosce"]/2 - 1, M["cosce"]/2 + 1         # larghezza gamba davanti/dietro all'inforcatura
-HEM_K = 0.95                                              # a meta' coscia la gamba e' un po' piu' stretta
+HEM_K = 0.85                                              # a meta coscia la gamba e' piu' stretta (conica)
 
 def side(ys, xs, n=120):
     f = PchipInterpolator(ys[::-1], xs[::-1]); yy = np.linspace(ys[0], ys[-1], n); return np.column_stack([f(yy), yy]), f
