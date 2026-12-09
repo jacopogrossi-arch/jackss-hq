@@ -13,17 +13,18 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
 M = json.loads(Path("misure.json").read_text(encoding="utf-8"))
 E = M["agio_cm_a_giro"] / 4
-HPS_B = M["stima_vita_attaccatura_spalla_dietro"]; HPS_F = HPS_B + 1
+HPS_B = M["lunghezza_vita_dietro"]; HPS_F = HPS_B + 1      # vita -> punto piu' alto della spalla
 Y_APEX = HPS_F - (M["lunghezza_seno"] - 0.5)              # 15.5 sopra la vita
 Y_UB = Y_APEX - 8                                         # sotto il seno
-Y_HIP = -M["stima_altezza_fianchi"]
-Y_CR = -M["stima_profondita_cavallo_dalla_vita"]
+Y_HIP = -M["altezza_fianchi"]; Y_ILI = -M["altezza_iliaca"]
+Y_CR = -M["altezza_cavallo"]
 Y_HEM = Y_CR - M["stima_lunghezza_gamba_sotto_cavallo"]
 X_APEX = M["larghezza_seno"] / 2                          # capezzolo dal centro davanti
 
 def sec(c, k): return c/4 + k + E                         # meta' larghezza (davanti k>0, dietro k<0)
 F = dict(bust=sec(M["petto"], 1), chest=sec(M["torace"], .5), waist=sec(M["vita"], .5), hip=sec(M["fianchi"], .5))
 B = dict(bust=sec(M["petto"], -1), chest=sec(M["torace"], -.5), waist=sec(M["vita"], -.5), hip=sec(M["fianchi"], -.5))
+F["ili"] = sec(M["circonferenza_iliaca"], .5); B["ili"] = sec(M["circonferenza_iliaca"], -.5)
 LEG_F, LEG_B = M["cosce"]/2 - 1, M["cosce"]/2 + 1         # larghezza gamba davanti/dietro all'inforcatura
 HEM_K = 0.95                                              # a meta' coscia la gamba e' un po' piu' stretta
 
@@ -41,8 +42,8 @@ def bez(p0, p1, p2, n=30):
 def length(a): return float(np.sum(np.hypot(*np.diff(a, axis=0).T)))
 
 def build(name, W, top_pts, y_top, leg, crotch_rise, ctrl_y, dart_up):
-    ys = [y_top, Y_APEX, Y_UB, 0, Y_HIP, Y_CR, Y_HEM]
-    xs = [W["bust"]-.3, W["bust"], W["chest"], W["waist"], W["hip"], W["hip"], W["hip"]-1.0]
+    ys = [y_top, Y_APEX, Y_UB, 0, Y_ILI, Y_HIP, Y_CR, Y_HEM]
+    xs = [W["bust"]-.3, W["bust"], W["chest"], W["waist"], W["ili"], W["hip"], W["hip"], W["hip"]-1.0]
     sd, fx = side(ys, xs)
     x_cr = W["hip"] - leg; x_hem_in = fx(Y_HEM) - leg*HEM_K
     top = cr(top_pts + [(float(fx(y_top)), y_top)])
@@ -57,8 +58,8 @@ FT = [(0, Y_APEX+4), (2.5, Y_APEX+6), (6, Y_APEX+7.7), (X_APEX, Y_APEX+8.5), (15
 YT_F = Y_APEX + 6.0
 Fp = build("DAVANTI", F, FT, YT_F, LEG_F, 7, Y_CR + .5, True)
 # ---------------- dietro
-BT = [(0, 18.5), (6, 19.3), (13, 18.9), (19, 18.3)]
-YT_B = 18.0
+BT = [(0, Y_APEX+3), (6, Y_APEX+3.8), (13, Y_APEX+3.4), (19, Y_APEX+2.8)]
+YT_B = Y_APEX + 2.5
 Bp = build("DIETRO", B, BT, YT_B, LEG_B, 9, Y_CR - 1.0, False)
 
 def outline(P, y_top, dart=None):
@@ -68,13 +69,13 @@ def outline(P, y_top, dart=None):
         sd = np.vstack([side_pts[:i1+1], tip, side_pts[i2:]])
     else: sd = side_pts
     return np.vstack([P["top"], sd[1:], P["hem"][1:], P["inseam"][1:], P["crotch"][::-1][1:], [[0, y_top]]])
-ym = (10.5); xm = float(Fp["fx"](ym)); ax_v = np.array([X_APEX-xm, Y_APEX-ym]); ax_v /= np.linalg.norm(ax_v)
+ym = Y_APEX - 5; xm = float(Fp["fx"](ym)); ax_v = np.array([X_APEX-xm, Y_APEX-ym]); ax_v /= np.linalg.norm(ax_v)
 tip = np.array([X_APEX, Y_APEX]) - 2.5*ax_v
 dartF = (ym+1.5, ym-1.5, tip)
 Fo = outline(Fp, YT_F, dartF); Bo = outline(Bp, YT_B)
 # pinces di vita (linee interne)
-dF = [np.array([[7.2, 0], [8.5, 11], [9.8, 0], [8.5, -10], [7.2, 0]])]
-dB = [np.array([[7.4, 0], [8.5, 13], [9.6, 0], [8.5, -9], [7.4, 0]])]
+dF = [np.array([[7.2, 0], [8.5, Y_APEX-4], [9.8, 0], [8.5, -10], [7.2, 0]])]
+dB = [np.array([[7.4, 0], [8.5, Y_APEX-2], [9.6, 0], [8.5, -9], [7.4, 0]])]
 
 # ---------------- controlli
 def tot(k): return round(2*(F[k]+B[k]), 1)
@@ -98,7 +99,7 @@ def put(pts, layer, name, close=False):
 for nm, o, P, darts in (("DAVANTI", Fo, Fp, dF), ("DIETRO", Bo, Bp, dB)):
     put(o, "CUCITURA", nm, close=True)
     for d in darts: put(d, "PINCE", nm)
-    put([[12, -42], [12, 8]], "FILO", nm); put([[12, 8], [11.4, 6.5]], "FILO", nm); put([[12, 8], [12.6, 6.5]], "FILO", nm)
+    put([[12, -38], [12, 10]], "FILO", nm); put([[12, 10], [11.4, 8.5]], "FILO", nm); put([[12, 10], [12.6, 8.5]], "FILO", nm)
     for y in (0, Y_HIP, Y_CR):                             # tacche sul fianco
         x = float(P["fx"](y)); put([[x, y], [x-.6, y]], "TACCHE", nm)
     ox, oy = OFF[nm]
